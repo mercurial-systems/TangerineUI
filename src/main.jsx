@@ -37,6 +37,7 @@ import {
   Bell,
 } from "lucide-react";
 import "@fontsource-variable/inter";
+import "@fontsource-variable/bricolage-grotesque/standard.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import hl from "highlight.js/lib/core";
 import js from "highlight.js/lib/languages/javascript";
@@ -44,6 +45,7 @@ import css from "highlight.js/lib/languages/css";
 import json from "highlight.js/lib/languages/json";
 import "highlight.js/styles/github-dark.css";
 import "./style.css";
+import Landing from "./landing/Landing";
 import data from "./catalog.json";
 hl.registerLanguage("javascript", js);
 hl.registerLanguage("css", css);
@@ -143,10 +145,7 @@ function Clip({ value, children }) {
   );
 }
 import {
-  ChevronLeft,
   ChevronRight,
-  Pause,
-  Play,
   PanelLeft,
   PanelLeftClose,
   Monitor,
@@ -220,7 +219,6 @@ const all = [
 import Workspace from "./studio/Workspace";
 import apps from "./studio/apps.json";
 import { Bot, Boxes, Sparkles, AppWindow } from "lucide-react";
-const aiItems = all.filter((i) => i.cat === "AI");
 const pages = import.meta.glob("./studio/pages/*.jsx", {
   import: "default",
   eager: true,
@@ -482,64 +480,6 @@ function IconBtn({ label, children, ...props }) {
     </button>
   );
 }
-function Hero() {
-  let [idx, change] = useState(0),
-    [pause, stop] = useState(false);
-  const art = [featured[3], featured[0], featured[5], featured[6]][idx];
-  return (
-    <section className="hero">
-      <div className="frame">
-        <div className="art" key={idx}>
-          <art.Component paused={pause} />
-        </div>
-        <div className="intro">
-          <a className="eyebrow" href="/docs">
-            <i />
-            Free & open source
-            <ChevronRight />
-          </a>
-          <h1>
-            Tangerine <em>UI</em>
-          </h1>
-          <p>
-            {all.length} React components and blocks, plus 6 AI apps. <br />
-            Copy, customize, and ship for free.
-          </p>
-          <div className="actions">
-            <a href="/components" className="primary">
-              Browse components <ArrowRight />
-            </a>
-            <a href="/docs" className="action">
-              <BookOpen />
-              Get started
-            </a>
-          </div>
-        </div>
-        <div className="player">
-          <a href={pathOf(art)}>
-            {art.title}
-            <ArrowUpRight />
-          </a>
-          <IconBtn
-            label="Previous animation"
-            onClick={() => change((idx + 3) % 4)}
-          >
-            <ChevronLeft />
-          </IconBtn>
-          <IconBtn
-            label={pause ? "Play" : "Pause"}
-            onClick={() => stop(!pause)}
-          >
-            {pause ? <Play /> : <Pause />}
-          </IconBtn>
-          <IconBtn label="Next animation" onClick={() => change((idx + 1) % 4)}>
-            <ChevronRight />
-          </IconBtn>
-        </div>
-      </div>
-    </section>
-  );
-}
 class PreviewGuard extends React.Component {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -612,63 +552,6 @@ function Tiles({ items, save, saved, compact = false }) {
         </div>
       ))}
     </div>
-  );
-}
-function Home(props) {
-  return (
-    <>
-      <Hero />
-      <main className="frame gallery">
-        <div className="row">
-          <h2>Featured components</h2>
-          <a className="all" href="/components">
-            View all <ArrowRight />
-          </a>
-        </div>
-        <Tiles
-          items={[
-            featured[0],
-            ...all
-              .filter((i) => !i.familyOnly && !["Blocks", "AI"].includes(i.cat))
-              .slice(0, 8),
-          ]}
-          {...props}
-        />
-        <div className="row">
-          <h2>AI components</h2>
-          <a className="all" href="/ai">
-            Explore AI <ArrowRight />
-          </a>
-        </div>
-        <Tiles items={aiItems.slice(0, 3)} {...props} />
-        <div className="row">
-          <h2>AI apps</h2>
-          <a className="all" href="/apps">
-            View all <ArrowRight />
-          </a>
-        </div>
-        <AppCards limit={3} />
-        <div className="row">
-          <h2>Blocks</h2>
-          <a className="all" href="/blocks">
-            View all <ArrowRight />
-          </a>
-        </div>
-        <Tiles
-          items={all.filter((i) => i.cat === "Blocks").slice(0, 3)}
-          {...props}
-        />
-        <footer>
-          <a href="/docs">Documentation</a>
-          <a href="/LICENSE.txt" target="_blank">
-            MIT license ↗
-          </a>
-          <a href="/tangerine.zip" download>
-            Download kit ↓
-          </a>
-        </footer>
-      </main>
-    </>
   );
 }
 function Sidebar({ item, page, filter, close }) {
@@ -1307,7 +1190,9 @@ function App() {
     [search, find] = useState(false),
     [q, type] = useState(""),
     [menu, toggle] = useState(false),
-    [hidden, hide] = useState(false);
+    [hidden, hide] = useState(false),
+    [scrolled, setScrolled] = useState(false);
+  const menuButton = useRef();
   let [, page, id, cat] = path.split("/"),
     item = data.find((i) => i.id === id),
     filter = groups.find((g) => g.toLowerCase() === cat);
@@ -1394,11 +1279,32 @@ function App() {
         }[page] ||
         "Free React components") + " — Tangerine UI";
   }, [path]);
+  useEffect(() => {
+    if (page) return;
+    const read = () => setScrolled(window.scrollY > 12);
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", read);
+      setScrolled(false);
+    };
+  }, [page]);
+  // The shared Escape handler closes the menu; this returns focus to its button.
+  // Capture runs it first, before closing re-renders and removes the listener.
+  useEffect(() => {
+    if (page || !menu) return;
+    const refocus = (e) => {
+      if (e.key === "Escape") menuButton.current?.focus();
+    };
+    window.addEventListener("keydown", refocus, true);
+    return () => window.removeEventListener("keydown", refocus, true);
+  }, [page, menu]);
   return (
     <div
       className={
         "site " +
-        (page ? "inside " : "") +
+        (page ? "inside " : "tl-home ") +
+        (!page && scrolled ? "tl-scrolled " : "") +
         (menu ? "opened " : "") +
         (hidden ? "hiddenSide" : "")
       }
@@ -1419,7 +1325,7 @@ function App() {
             <img src="/fruit.svg" width="32" alt="" />
             Tangerine
           </a>
-          <nav>
+          <nav id="site-nav">
             <a
               className={page === "components" ? "current" : ""}
               href="/components"
@@ -1465,7 +1371,10 @@ function App() {
           </a>
           {!page && (
             <button
-              aria-label="Menu"
+              ref={menuButton}
+              aria-label={menu ? "Close menu" : "Open menu"}
+              aria-expanded={menu}
+              aria-controls="site-nav"
               className="mobile icon"
               onClick={() => toggle(!menu)}
             >
@@ -1502,7 +1411,15 @@ function App() {
           </main>
         </div>
       ) : (
-        <Home {...props} />
+        <Landing
+          entries={all}
+          apps={apps}
+          appPages={pages}
+          Preview={Preview}
+          Workspace={Workspace}
+          pathOf={pathOf}
+          {...props}
+        />
       )}
       {search && (
         <Modal close={() => find(false)} kind="finder">

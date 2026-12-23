@@ -1,0 +1,279 @@
+/* Landing foundation. Every rule is limited to .tl so other routes keep
+   their own styles. Shared classes stay at single-class specificity so a
+   section stylesheet, loaded later, can override them. */
+
+.tl {
+  --tl-bg: #0b0807;
+  --tl-ink: #fff6ec;
+  --tl-low: #b9aaa0;
+  --tl-line: #ffffff1a;
+  --tl-peel: #ff6a1f;
+  --tl-flesh: #ff9a3d;
+  --tl-glow: #ffc27a;
+  --tl-pith: #ffe9cf;
+  --tl-leaf: #8fbf6a;
+  --tl-accent: "Bricolage Grotesque Variable";
+  --tl-gutter: clamp(20px, 4.5vw, 76px);
+  --tl-max: 1480px;
+  --tl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --tl-section: clamp(80px, 11vw, 184px);
+
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  overflow-x: clip;
+  background: var(--tl-bg);
+  color: var(--tl-ink);
+}
+
+/* Ground and pores. The hero and the site header above it stay flat. */
+.tl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--tl-bg)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .91 0 0 0 0 .81 2.4 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23p)' opacity='.06'/%3E%3C/svg%3E")
+    0 0 / 256px 256px;
+}
+
+/* These sections fill themselves with the same flat ground, which would hide
+   the pores. Hero stays opaque because its dock and scrims crop the fruit. */
+.tl :is(.tl-bench, .tl-crate, .tl-apps, .tl-finale) {
+  background: none;
+}
+
+/* Element resets. These tie with the global element rules, win by load
+   order, lose to any class, and skip live previews and app workspaces. */
+h2:where(.tl *:not(.stage *, .studio *)) {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+p:where(.tl *:not(.stage *, .studio *)) {
+  margin: 0;
+}
+em:where(.tl *:not(.stage *, .studio *)) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+nav:where(.tl *:not(.stage *, .studio *)) {
+  display: block;
+  margin: 0;
+  gap: 0;
+  color: inherit;
+  font-weight: inherit;
+}
+nav:where(.tl *:not(.stage *, .studio *)) a svg {
+  color: inherit;
+}
+aside:where(.tl *:not(.stage *, .studio *)) {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
+}
+header:where(.tl *:not(.stage *, .studio *)) {
+  position: static;
+  z-index: auto;
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+}
+footer:where(.tl *:not(.stage *, .studio *)) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  color: inherit;
+  font-size: inherit;
+}
+footer:where(.tl *:not(.stage *, .studio *)) a:last-child {
+  margin-left: 0;
+}
+
+/* Layout */
+:where(.tl) .tl-wrap {
+  width: 100%;
+  max-width: var(--tl-max);
+  margin-inline: auto;
+  padding-inline: var(--tl-gutter);
+}
+
+/* Type */
+:where(.tl) .tl-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--tl-low);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.tl-kicker:where(.tl *) > svg {
+  color: var(--tl-peel);
+}
+:where(.tl) .tl-title {
+  font-size: clamp(2.5rem, 1.55rem + 4.5vw, 7rem);
+  font-weight: 560;
+  line-height: 0.95;
+  letter-spacing: -0.058em;
+  text-wrap: balance;
+}
+.tl-title:where(.tl *) em {
+  font: normal 700 1em/0.95 var(--tl-accent), sans-serif;
+  color: var(--tl-flesh);
+  letter-spacing: -0.035em;
+  /* Room for descenders when text is masked. */
+  padding: 0 0.05em 0.12em 0;
+}
+
+/* Text link */
+:where(.tl) .tl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--tl-ink);
+  font-weight: 520;
+  text-decoration: underline;
+  text-decoration-color: var(--tl-peel);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.34em;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+.tl-link:where(.tl *):is(:hover, :active) {
+  color: var(--tl-glow);
+  text-decoration-color: var(--tl-glow);
+}
+
+/* Button. The box never moves; only the crescent behind the label does. */
+:where(.tl) .tl-btn {
+  --tl-btn-bg: var(--tl-peel);
+  --tl-btn-hover: var(--tl-flesh);
+  --tl-btn-sweep: var(--tl-glow);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 10px 24px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background: var(--tl-btn-bg) border-box;
+  color: #1c0a02;
+  font-size: 15px;
+  font-weight: 620;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: break-word;
+  transition: background-color 0.35s var(--tl-ease);
+}
+.tl-btn.tl-quiet:where(.tl *) {
+  --tl-btn-bg: transparent;
+  --tl-btn-hover: #ff6a1f1f;
+  --tl-btn-sweep: #ff6a1f66;
+
+  border-color: #ffffff3d;
+  color: var(--tl-ink);
+  font-weight: 540;
+}
+.tl-btn:where(.tl *)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -60% 0;
+  border-radius: 50%;
+  /* An ellipse with an offset bite leaves a crescent on its leading edge. */
+  background: radial-gradient(
+    ellipse 50% 54% at 26% 50%,
+    transparent 98.5%,
+    var(--tl-btn-sweep) 100%
+  );
+  pointer-events: none;
+  transform: translateX(-102%);
+  transition: transform 0.65s var(--tl-ease);
+}
+@media (hover: hover) {
+  .tl-btn:where(.tl *):hover {
+    background-color: var(--tl-btn-hover);
+  }
+  .tl-btn:where(.tl *):hover::before {
+    transform: translateX(102%);
+  }
+}
+.tl-btn:where(.tl *):focus-visible {
+  background-color: var(--tl-btn-hover);
+}
+.tl-btn:where(.tl *):focus-visible::before {
+  transform: translateX(102%);
+}
+/* Pressing holds the crescent inside the button. */
+.tl-btn:where(.tl *):active {
+  background-color: var(--tl-btn-hover);
+}
+.tl-btn:where(.tl *):active::before {
+  transform: translateX(0);
+  transition-duration: 0.18s;
+}
+.tl-btn:where(.tl *):is(:disabled, [aria-disabled="true"]) {
+  border-color: var(--tl-line);
+  background-color: #ffffff12;
+  color: var(--tl-low);
+  cursor: not-allowed;
+}
+.tl-btn:where(.tl *):is(:disabled, [aria-disabled="true"])::before {
+  display: none;
+}
+
+/* Focus and selection, leaving live component content alone. */
+:focus-visible:where(.tl *:not(.stage *, .studio *)) {
+  outline: 2px solid var(--tl-glow);
+  outline-offset: 3px;
+}
+:where(.tl *:not(.stage, .studio, .stage *, .studio *))::selection {
+  background: var(--tl-peel);
+  color: #1c0a02;
+}
+
+@media (max-width: 900px) {
+  /* The open site menu also matches asides on the page. */
+  .opened aside:where(.tl *:not(.stage *, .studio *)) {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.tl) :is(.tl-btn, .tl-link) {
+    transition: none;
+  }
+  .tl-btn:where(.tl *)::before {
+    display: none;
+  }
+  .tl-btn:where(.tl *):is(:hover, :focus-visible) {
+    --tl-btn-hover: var(--tl-glow);
+  }
+  .tl-btn:where(.tl *):active {
+    --tl-btn-hover: var(--tl-flesh);
+  }
+  .tl-btn.tl-quiet:where(.tl *):is(:hover, :focus-visible) {
+    --tl-btn-hover: #ff6a1f3d;
+  }
+  .tl-btn.tl-quiet:where(.tl *):active {
+    --tl-btn-hover: #ff6a1f66;
+  }
+}

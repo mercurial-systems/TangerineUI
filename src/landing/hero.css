@@ -1,0 +1,444 @@
+/* Phone first: copy, fruit, controls, specimen, details. */
+.tl-hero {
+  --tl-hero-side: max(
+    var(--tl-gutter),
+    calc((100% - var(--tl-max)) / 2)
+  );
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  background: var(--tl-bg);
+  color: var(--tl-ink);
+}
+.tl-hero .tl-hero-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tl-hero :is(a, button):focus-visible {
+  outline: 2px solid var(--tl-glow);
+  outline-offset: 3px;
+}
+
+/* Copy */
+.tl-hero .tl-hero-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tl-hero .tl-hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 28px var(--tl-hero-side) 0;
+}
+.tl-hero h1 {
+  margin: 0;
+  max-width: 6.4em;
+  font-size: clamp(44px, 14.6vw, 84px);
+  font-weight: 560;
+  line-height: 0.92;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+.tl-hero h1 em {
+  display: block;
+  font: normal 700 1em/0.95 var(--tl-accent), sans-serif;
+  letter-spacing: -0.035em;
+  color: var(--tl-flesh);
+  white-space: nowrap;
+}
+.tl-hero .tl-hero-lead {
+  margin: 18px 0 0;
+  max-width: 36ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--tl-low);
+  text-wrap: pretty;
+}
+.tl-hero .tl-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 22px;
+  margin-top: 22px;
+}
+.tl-hero .tl-hero-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+.tl-hero .tl-hero-primary {
+  gap: 10px;
+  padding: 0 22px;
+  border-radius: 24px 24px 24px 6px;
+  background: var(--tl-peel);
+  color: #1c0a02;
+  font-size: 15px;
+  font-weight: 640;
+}
+.tl-hero .tl-hero-primary:hover {
+  background: var(--tl-flesh);
+}
+.tl-hero :is(.tl-hero-primary, .tl-hero-all) svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: translate 0.3s var(--tl-ease);
+}
+.tl-hero :is(.tl-hero-primary, .tl-hero-all):hover svg {
+  translate: 4px 0;
+}
+.tl-hero .tl-hero-quiet {
+  font-size: 15px;
+  font-weight: 560;
+}
+.tl-hero .tl-hero-license {
+  font-size: 13px;
+  color: var(--tl-low);
+}
+.tl-hero :is(.tl-hero-quiet, .tl-hero-license, h2 a, .tl-hero-all):hover {
+  text-decoration: underline;
+  text-decoration-color: var(--tl-peel);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* Fruit: only the artwork is clipped, so focus rings stay whole. */
+.tl-hero .tl-hero-art {
+  position: relative;
+  height: 78vw;
+  margin-top: 8px;
+  overflow: clip;
+  pointer-events: none;
+}
+.tl-hero .tl-hero-fruit {
+  position: absolute;
+  width: var(--tl-hero-fruit, 118vw);
+  height: var(--tl-hero-fruit, 118vw);
+  left: 50%;
+  top: -8vw;
+  transform: translateX(-50%);
+}
+
+/* Dock: opaque, its top edge crops the fruit. */
+.tl-hero .tl-hero-dock {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px var(--tl-hero-side) 28px;
+  background: var(--tl-bg);
+  border-top: 1px solid var(--tl-line);
+}
+.tl-hero .tl-hero-controls {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.tl-hero .player {
+  position: static;
+  display: flex;
+  gap: 8px;
+}
+.tl-hero .tl-hero-step {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff38;
+  border-radius: 50%;
+  color: var(--tl-ink);
+}
+.tl-hero .tl-hero-step:hover:not(:disabled) {
+  background: #ffffff14;
+  border-color: var(--tl-flesh);
+}
+.tl-hero .tl-hero-step:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.tl-hero .tl-hero-step svg {
+  width: 18px;
+  height: 18px;
+}
+.tl-hero .tl-hero-picker {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.tl-hero .tl-hero-rail {
+  position: relative;
+  display: flex;
+  margin-inline: calc(var(--tl-gutter) * -1);
+  padding-inline: var(--tl-gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--tl-gutter);
+  scrollbar-width: none;
+}
+.tl-hero .tl-hero-rail::-webkit-scrollbar {
+  display: none;
+}
+.tl-hero .tl-hero-segment {
+  position: relative;
+  flex: 1 0 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  height: 80px;
+  border-top: 1px solid var(--tl-line);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--tl-low);
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: color 0.2s;
+}
+.tl-hero .tl-hero-segment input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.tl-hero .tl-hero-segment::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--tl-peel);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--tl-ease);
+}
+.tl-hero .tl-hero-segment:has(:checked)::before {
+  transform: none;
+}
+.tl-hero .tl-hero-segment:hover,
+.tl-hero .tl-hero-segment:has(:checked) {
+  color: var(--tl-ink);
+}
+.tl-hero .tl-hero-segment:has(:focus-visible) {
+  outline: 2px solid var(--tl-glow);
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+.tl-hero .tl-hero-glyph {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition:
+    transform 0.45s var(--tl-ease),
+    color 0.2s;
+}
+.tl-hero .tl-hero-segment:has(:checked) .tl-hero-glyph {
+  color: var(--tl-peel);
+  transform: translate(5px, -3px) rotate(14deg);
+}
+
+/* Specimen */
+.tl-hero .tl-hero-specimen {
+  min-width: 0;
+  height: 240px;
+}
+.tl-hero .tl-hero-reveal {
+  height: 100%;
+  animation: tl-hero-slice 0.5s var(--tl-ease);
+}
+.tl-hero .tl-hero-specimen .stage[data-category][data-name] {
+  height: 100%;
+  min-height: 0;
+  border-radius: 20px 20px 20px 6px;
+  box-shadow: inset 0 0 0 1px var(--tl-line);
+}
+/* Aurora sets a 300px inline minimum, which would crop its terrain here. */
+.tl-hero .tl-hero-specimen .f-aurora section {
+  min-height: 0 !important;
+}
+.tl-hero[data-paused] .f-ember-button button::before,
+.tl-hero[data-paused] :is(.f-orbit-rings, .f-chasing-cubes) * {
+  animation-play-state: paused !important;
+}
+@keyframes tl-hero-slice {
+  from {
+    opacity: 0.3;
+    clip-path: ellipse(8% 70% at 0% 50%);
+  }
+  to {
+    opacity: 1;
+    clip-path: ellipse(150% 150% at 0% 50%);
+  }
+}
+.tl-hero .tl-hero-details {
+  min-width: 0;
+}
+.tl-hero h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 580;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.tl-hero h2 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.tl-hero .tl-hero-details p {
+  max-width: 34ch;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--tl-low);
+}
+.tl-hero .tl-hero-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 560;
+  color: var(--tl-flesh);
+}
+
+/* Tablet: fruit leaves by the upper right, copy sits lower left. */
+@media (min-width: 701px) {
+  .tl-hero {
+    min-height: max(700px, calc(100svh - 97px));
+  }
+  .tl-hero .tl-hero-stage {
+    min-height: 500px;
+    justify-content: flex-end;
+  }
+  .tl-hero .tl-hero-copy {
+    padding-block: 40px 32px;
+  }
+  .tl-hero h1 {
+    font-size: 8.6vw;
+  }
+  .tl-hero .tl-hero-lead {
+    font-size: 17px;
+  }
+  .tl-hero .tl-hero-art {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
+  }
+  .tl-hero .tl-hero-fruit {
+    --tl-hero-fruit: 78vw;
+    left: 80%;
+    top: calc(var(--tl-hero-fruit) * -0.16);
+  }
+  .tl-hero .tl-hero-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top right,
+      var(--tl-bg) 26%,
+      transparent 58%
+    );
+  }
+  .tl-hero .tl-hero-dock {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 18px 28px;
+  }
+  .tl-hero .tl-hero-controls {
+    grid-column: 1 / -1;
+  }
+  .tl-hero .tl-hero-segment {
+    flex-basis: 90px;
+  }
+  .tl-hero .tl-hero-details {
+    align-self: center;
+  }
+  .tl-hero h2 {
+    font-size: 26px;
+  }
+}
+
+/* Desktop: colossal fruit on the right, quiet reading area on the left. */
+@media (min-width: 1025px) {
+  .tl-hero {
+    min-height: max(700px, calc(100svh - 107px));
+  }
+  .tl-hero .tl-hero-stage {
+    min-height: 0;
+    justify-content: center;
+  }
+  .tl-hero .tl-hero-copy {
+    padding-block: 26px 24px;
+  }
+  .tl-hero h1 {
+    font-size: clamp(52px, min(7.6vw, 13svh), 132px);
+  }
+  .tl-hero .tl-hero-lead {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+  .tl-hero .tl-hero-links {
+    max-width: 46vw;
+  }
+  .tl-hero .tl-hero-fruit {
+    --tl-hero-fruit: max(calc((100svh - 107px) * 1.15), 68vw);
+    left: 69%;
+    top: calc(var(--tl-hero-fruit) * -0.08);
+  }
+  .tl-hero .tl-hero-art::after {
+    background: linear-gradient(90deg, var(--tl-bg) 30%, transparent 56%);
+  }
+  .tl-hero .tl-hero-dock {
+    grid-template-columns:
+      minmax(0, 1fr) clamp(290px, 29vw, 420px)
+      clamp(150px, 14vw, 210px);
+    gap: 20px;
+    padding-block: 16px 18px;
+  }
+  .tl-hero .tl-hero-controls {
+    grid-column: auto;
+    align-content: center;
+    padding-right: 16px;
+  }
+  .tl-hero .tl-hero-rail {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .tl-hero h2 {
+    font-size: 22px;
+  }
+}
+@media (min-width: 1600px) {
+  .tl-hero .tl-hero-fruit {
+    left: 74%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-hero .tl-hero-reveal {
+    animation: none;
+  }
+  .tl-hero :is(a, button, label, svg),
+  .tl-hero .tl-hero-segment::before {
+    transition: none !important;
+  }
+}

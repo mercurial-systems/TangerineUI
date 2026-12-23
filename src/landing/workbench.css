@@ -1,0 +1,577 @@
+/* Stacked is the base layout. The side-by-side seam starts at 1024px.
+   Keep overflow visible here: hidden would break the sticky copy bar. */
+.tl-bench {
+  background: var(--tl-bg);
+  color: var(--tl-ink);
+  padding: clamp(72px, 9vw, 136px) 0;
+}
+.tl-bench-head {
+  max-width: var(--tl-max);
+  margin: 0 auto;
+  padding: 0 var(--tl-gutter) clamp(24px, 3.4vw, 48px);
+  display: grid;
+  gap: 28px;
+}
+.tl-bench h2 {
+  font-size: clamp(40px, 5.6vw, 84px);
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+.tl-bench h2 em {
+  font: normal 700 1em/0.95 var(--tl-accent), sans-serif;
+  letter-spacing: -0.035em;
+  color: var(--tl-peel);
+  white-space: nowrap;
+}
+.tl-bench-head p {
+  margin-top: 18px;
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--tl-low);
+}
+
+/* Specimens */
+.tl-bench-specimens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tl-bench-specimens button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 72px;
+  padding: 12px 8px 12px 0;
+  border-top: 1px solid var(--tl-line);
+  color: var(--tl-low);
+  font-size: 14px;
+  font-weight: 520;
+  line-height: 1.25;
+  text-align: left;
+}
+.tl-bench-specimens button:hover {
+  color: var(--tl-ink);
+}
+.tl-bench-specimens button[aria-pressed="true"] {
+  color: var(--tl-ink);
+  border-top-color: var(--tl-peel);
+}
+.tl-bench-specimens svg {
+  color: var(--tl-peel);
+  flex-shrink: 0;
+}
+
+/* Surface */
+.tl-bench-surface {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: #15100d;
+}
+.tl-bench-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.tl-bench-live,
+.tl-bench-seam {
+  grid-column: 1;
+  grid-row: 1;
+}
+.tl-bench-live {
+  height: 320px;
+  background: #060707;
+  clip-path: var(--tl-clip-down);
+}
+.tl-bench-live .stage[data-category][data-name] {
+  height: 100%;
+  background: #060707;
+}
+.tl-bench-live[data-paused="true"] .stage *,
+.tl-bench-live[data-paused="true"] .stage *::after {
+  animation-play-state: paused !important;
+}
+.tl-bench-wait {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--tl-peel);
+}
+.tl-bench-seam {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 1; /* clip-path lifts the live side above unlayered siblings */
+  pointer-events: none;
+  fill: none;
+  stroke: var(--tl-peel);
+  stroke-width: 1.5;
+}
+.tl-bench-seam path {
+  vector-effect: non-scaling-stroke;
+}
+.tl-bench-seam-side {
+  display: none;
+}
+
+/* Controls */
+.tl-bench-controls {
+  min-width: 0;
+  padding: 18px var(--tl-gutter) 14px;
+}
+.tl-bench-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px 28px;
+}
+.tl-bench-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.tl-bench-field-wide {
+  flex: 1 1 200px;
+  max-width: 340px;
+}
+.tl-bench-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 540;
+  color: var(--tl-low);
+}
+.tl-bench-value {
+  color: var(--tl-ink);
+  font-variant-numeric: tabular-nums;
+}
+.tl-bench-field small {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--tl-glow);
+}
+.tl-bench-color {
+  display: flex;
+  gap: 10px;
+}
+.tl-bench-field input {
+  height: 44px;
+  margin: 0;
+  accent-color: var(--tl-peel);
+}
+.tl-bench-field input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #ffffff66;
+  border-radius: 0;
+  background: none;
+  color: var(--tl-ink);
+  font-size: 16px;
+}
+.tl-bench-color input[type="text"] {
+  width: 104px;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0;
+}
+.tl-bench-field input[aria-invalid="true"] {
+  border-bottom-color: var(--tl-glow);
+}
+.tl-bench-field input[type="color"] {
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.tl-bench-field input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 3px;
+}
+.tl-bench-field input[type="color"]::-webkit-color-swatch {
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+}
+.tl-bench-field input[type="color"]::-moz-color-swatch {
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+}
+.tl-bench-field input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+}
+.tl-bench-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 22px;
+  margin-top: 6px;
+}
+.tl-bench-tools :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--tl-low);
+}
+.tl-bench-tools :is(button, a):hover {
+  color: var(--tl-ink);
+}
+.tl-bench-tools output {
+  min-width: 96px;
+  font: 13px/1.4 ui-monospace, monospace;
+  letter-spacing: 0;
+  color: var(--tl-leaf);
+}
+
+/* Code */
+.tl-bench-source {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--tl-gutter);
+}
+.tl-bench-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--tl-line);
+}
+.tl-bench-tabs {
+  display: flex;
+  gap: 22px;
+}
+.tl-bench-tabs button {
+  min-width: 44px;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: 540;
+  color: var(--tl-low);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tl-bench-tabs button:hover {
+  color: var(--tl-ink);
+}
+.tl-bench-tabs button[aria-selected="true"] {
+  color: var(--tl-ink);
+  border-bottom-color: var(--tl-peel);
+}
+.tl-bench-needs {
+  font-size: 12px;
+  color: var(--tl-glow);
+}
+.tl-bench-panel {
+  height: 300px;
+}
+.tl-bench-panel[hidden] {
+  display: none;
+}
+.tl-bench-panel pre {
+  height: 100%;
+  max-height: none;
+  padding: 20px 0;
+  overflow: auto;
+  background: none;
+  color: #e9dccf;
+  font-size: 13px;
+  line-height: 1.7;
+  tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: #6b584c transparent;
+}
+.tl-bench-panel code {
+  font: inherit;
+}
+.tl-bench .tl-tok-string {
+  color: var(--tl-glow);
+}
+.tl-bench .tl-tok-keyword {
+  color: #ff8d52;
+}
+.tl-bench .tl-tok-tag {
+  color: var(--tl-leaf);
+}
+.tl-bench .tl-tok-prop {
+  color: var(--tl-pith);
+}
+.tl-bench .tl-tok-number {
+  color: var(--tl-flesh);
+}
+.tl-bench .tl-tok-lit {
+  border-radius: 3px;
+  animation: tl-bench-lit 0.7s ease-out;
+}
+@keyframes tl-bench-lit {
+  from {
+    background: var(--tl-peel);
+    color: #1d0b02;
+  }
+}
+
+/* Copy */
+.tl-bench-actions {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px var(--tl-gutter) 28px;
+}
+.tl-bench-status {
+  flex: 0 0 100%;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--tl-glow);
+}
+/* Success already shows on the button, so only announce it. */
+.tl-bench-status[data-blocked="false"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tl-bench-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 1px solid #ffffff40;
+  border-radius: 28px;
+  font-size: 15px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.tl-bench-copy:hover {
+  border-color: var(--tl-ink);
+}
+.tl-bench-copy-large {
+  flex: 1 1 auto;
+  max-width: 340px;
+  border-color: transparent;
+  background: var(--tl-peel);
+  color: #1d0b02;
+  font-size: 18px;
+  font-weight: 640;
+}
+.tl-bench-copy-large:hover {
+  border-color: transparent;
+  background: #ff7d3a;
+}
+.tl-bench-swap {
+  display: grid;
+}
+.tl-bench-swap > span {
+  grid-area: 1 / 1;
+  text-align: left;
+}
+.tl-bench-swap > span[data-on="false"] {
+  visibility: hidden;
+}
+.tl-bench-burst {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.tl-bench-burst svg {
+  transition: transform 0.45s var(--tl-ease);
+}
+.tl-bench-copy[data-copied="true"] .tl-bench-burst svg {
+  transform: rotate(-18deg) scale(1.15);
+}
+/* The outer box travels sideways while its drop rises and falls: an arc. */
+.tl-bench-burst i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px;
+  pointer-events: none;
+  opacity: 0;
+  --tl-x: calc((var(--tl-drop) - 2.5) * 22px);
+  animation: tl-bench-drift 0.75s linear both;
+  animation-delay: calc(var(--tl-drop) * 18ms);
+}
+.tl-bench-burst i::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50% 50% 50% 0;
+  background: var(--tl-glow);
+  animation: tl-bench-toss 0.75s both;
+  animation-delay: inherit;
+}
+.tl-bench-burst i:nth-of-type(2n)::after {
+  --tl-rise: -64px;
+  background: var(--tl-flesh);
+}
+@keyframes tl-bench-drift {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(var(--tl-x));
+  }
+}
+@keyframes tl-bench-toss {
+  0% {
+    transform: translateY(0) rotate(-45deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  45% {
+    transform: translateY(var(--tl-rise, -46px)) rotate(-45deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  100% {
+    transform: translateY(26px) rotate(-45deg) scale(0.5);
+  }
+}
+
+/* Phone: copy stays under the thumb, then settles below the code. */
+@media (max-width: 700px) {
+  .tl-bench-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    background: #15100d;
+    border-top: 1px solid var(--tl-line);
+  }
+  .tl-bench-copy {
+    min-height: 52px;
+    padding: 0 12px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .tl-bench-copy-large {
+    flex: 1 1 0;
+    max-width: none;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 701px) {
+  .tl-bench-live {
+    height: 440px;
+  }
+  .tl-bench-specimens button {
+    flex-direction: row;
+    align-items: center;
+    min-height: 56px;
+    gap: 10px;
+    font-size: 15px;
+  }
+}
+
+/* Desktop: one surface, one vertical arc. Its widest point meets column two. */
+@media (min-width: 1024px) {
+  .tl-bench-head {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 48px;
+  }
+  .tl-bench-surface {
+    /* Past --tl-max, line the content up with the centered heading. */
+    --tl-side: calc(
+      max(0px, (100vw - var(--tl-max)) / 2) + var(--tl-gutter)
+    );
+    height: 680px;
+    grid-template-columns: 60% 40%;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .tl-bench-live,
+  .tl-bench-seam {
+    grid-row: 1 / 3;
+  }
+  .tl-bench-live {
+    height: 100%;
+    clip-path: var(--tl-clip-side);
+  }
+  .tl-bench-live[data-fill="false"] .stage[data-category][data-name] {
+    height: calc(100% - 168px);
+  }
+  .tl-bench-seam-down {
+    display: none;
+  }
+  .tl-bench-seam-side {
+    display: block;
+  }
+  .tl-bench-controls {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: end;
+    z-index: 1;
+    width: 84%;
+    padding: 0 0 20px var(--tl-side);
+  }
+  /* The shade sits inside the clipped side, so it ends on the seam. */
+  .tl-bench-live {
+    position: relative;
+  }
+  .tl-bench-live::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 230px;
+    background: linear-gradient(transparent, #060707 70px);
+    pointer-events: none;
+  }
+  .tl-bench-source {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 20px var(--tl-side) 0 28px;
+  }
+  .tl-bench-panel {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+  .tl-bench-actions {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 16px var(--tl-side) 32px 28px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .tl-bench-panel pre {
+    font-size: 12px;
+  }
+  .tl-bench-copy {
+    padding: 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-bench :is(button, a),
+  .tl-bench-burst svg {
+    transition: none;
+  }
+  .tl-bench-copy[data-copied="true"] .tl-bench-burst svg {
+    transform: none;
+  }
+  .tl-bench-burst i {
+    display: none;
+  }
+  .tl-bench .tl-tok-lit {
+    animation: none;
+    text-decoration: underline 2px var(--tl-peel);
+    text-underline-offset: 4px;
+  }
+}

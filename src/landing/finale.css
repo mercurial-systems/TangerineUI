@@ -1,0 +1,405 @@
+/* Phone first: the fruit is wider than the screen and cropped on both sides. */
+.tl-finale {
+  --tl-fruit: 135vw;
+  --tl-halo: clamp(44px, 8vw, 120px);
+  position: relative;
+  background: var(--tl-bg);
+  color: var(--tl-ink);
+  padding-top: clamp(88px, 12vw, 200px);
+}
+.tl-finale a {
+  color: inherit;
+  text-decoration: none;
+}
+.tl-finale :focus-visible {
+  outline: 2px solid var(--tl-glow);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.tl-finale .tl-finale-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Closing words */
+.tl-finale .tl-finale-copy {
+  padding: 0 var(--tl-gutter);
+  text-align: center;
+}
+.tl-finale h2 {
+  margin: 0;
+  font-size: clamp(48px, 8vw, 128px);
+  font-weight: 540;
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+.tl-finale h2 em {
+  font: normal 700 1em/0.95 var(--tl-accent), sans-serif;
+  letter-spacing: -0.035em;
+  color: var(--tl-flesh);
+}
+.tl-finale .tl-finale-line {
+  margin: clamp(20px, 2.4vw, 32px) auto 0;
+  max-width: 34em;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: var(--tl-low);
+  text-wrap: balance;
+}
+.tl-finale .tl-finale-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+.tl-finale .tl-finale-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 560;
+  line-height: 1.3;
+  transition: background-color 180ms var(--tl-ease);
+}
+.tl-finale .tl-finale-actions svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.tl-finale .tl-finale-actions .tl-finale-download {
+  background: var(--tl-peel);
+  color: #1b0a02;
+}
+.tl-finale .tl-finale-actions .tl-finale-guide {
+  box-shadow: inset 0 0 0 1px #ffffff3d;
+}
+
+/* Three steps, separated by hairlines */
+.tl-finale .tl-steps {
+  display: grid;
+  list-style: none;
+  max-width: 720px;
+  margin: clamp(64px, 8vw, 120px) auto 0;
+  padding: 0 var(--tl-gutter);
+}
+.tl-finale .tl-step {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--tl-line);
+}
+.tl-finale .tl-step-mark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.tl-finale .tl-step-number {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--tl-low);
+  font-variant-numeric: tabular-nums;
+}
+.tl-finale .tl-step-glyphs {
+  display: flex;
+  gap: 4px;
+  color: var(--tl-flesh);
+}
+.tl-finale .tl-step-glyphs svg {
+  width: 20px;
+  height: 20px;
+}
+.tl-finale .tl-step-body {
+  min-width: 0;
+}
+.tl-finale .tl-step-text {
+  margin: 0;
+  font-size: clamp(19px, 1.7vw, 24px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.tl-finale .tl-command {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+}
+.tl-finale .tl-command code {
+  padding: 0;
+  background: none;
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0;
+  color: var(--tl-pith);
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+.tl-finale .tl-copy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 136px;
+  height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid #ffffff3d;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tl-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 540;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms var(--tl-ease);
+}
+.tl-finale .tl-copy svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--tl-flesh);
+}
+.tl-finale .tl-copy[data-status="failed"] {
+  border-style: dashed;
+}
+.tl-finale .tl-command-notice {
+  min-height: 20px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--tl-low);
+}
+
+/* Sunrise: in-flow, so it can never sit under the text */
+.tl-finale .tl-horizon {
+  position: relative;
+  height: calc(var(--tl-fruit) * 0.5 + var(--tl-halo));
+  margin-top: clamp(16px, 3vw, 48px);
+  overflow: clip;
+  pointer-events: none;
+}
+.tl-finale .tl-horizon-fruit {
+  position: absolute;
+  top: var(--tl-halo);
+  left: 50%;
+  width: var(--tl-fruit);
+  height: var(--tl-fruit);
+  margin-left: calc(var(--tl-fruit) * -0.5);
+}
+.tl-finale .tl-horizon-fruit > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Concentric with the fruit; fades out exactly at the top of the horizon. */
+.tl-finale .tl-horizon-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--tl-fruit) + var(--tl-halo) * 2);
+  height: calc(var(--tl-fruit) + var(--tl-halo) * 2);
+  margin-left: calc(var(--tl-fruit) * -0.5 - var(--tl-halo));
+  background: radial-gradient(
+    closest-side,
+    var(--tl-glow) 55%,
+    color-mix(in srgb, var(--tl-glow) 42%, transparent) 78%,
+    color-mix(in srgb, var(--tl-glow) 12%, transparent) 91%,
+    transparent
+  );
+  opacity: 0;
+  transform: translateY(24%);
+  transition:
+    transform 1.2s var(--tl-ease),
+    opacity 1.2s var(--tl-ease);
+}
+.tl-finale .tl-horizon[data-risen="true"] .tl-horizon-glow {
+  opacity: 0.7;
+  transform: none;
+}
+
+/* Footer: replaces the global flex, spacing and last-child rules */
+.tl-finale footer {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 28px max(var(--tl-gutter), calc((100% - var(--tl-max)) / 2))
+    calc(28px + env(safe-area-inset-bottom, 0px));
+  gap: 0;
+  border: 0;
+  border-top: 1px solid var(--tl-line);
+  background: var(--tl-bg);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--tl-low);
+}
+.tl-finale footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+}
+.tl-finale footer a:last-child {
+  margin-left: 0;
+}
+.tl-finale footer svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+.tl-finale footer .tl-wordmark {
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  color: var(--tl-ink);
+}
+.tl-finale .tl-wordmark img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+.tl-finale .tl-foot-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tl-finale .tl-foot-links a {
+  display: flex;
+}
+.tl-finale .tl-foot-end {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  column-gap: 20px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--tl-line);
+}
+.tl-finale .tl-foot-end p {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+@media (hover: hover) {
+  .tl-finale .tl-finale-actions .tl-finale-download:hover {
+    background: var(--tl-flesh);
+  }
+  .tl-finale .tl-finale-actions .tl-finale-guide:hover,
+  .tl-finale .tl-copy:hover {
+    background: #ffffff14;
+  }
+  .tl-finale footer a:hover {
+    color: var(--tl-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* Tablet: the fruit spans the screen, steps read as a ledger */
+@media (min-width: 600px) {
+  .tl-finale {
+    --tl-fruit: 100vw;
+  }
+  .tl-finale .tl-finale-actions {
+    flex-flow: row wrap;
+    justify-content: center;
+  }
+  .tl-finale .tl-step {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 32px;
+    padding: 28px 0;
+  }
+  .tl-finale .tl-step-mark {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .tl-finale .tl-foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 28px;
+  }
+  .tl-finale .tl-foot-end {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 28px;
+  }
+  .tl-finale .tl-foot-end p {
+    margin: 0 0 0 auto;
+  }
+}
+
+/* Desktop: three columns above a contained sunrise */
+@media (min-width: 1000px) {
+  .tl-finale {
+    --tl-fruit: min(1100px, 78vw);
+  }
+  .tl-finale .tl-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(32px, 4vw, 72px);
+    max-width: var(--tl-max);
+  }
+  .tl-finale .tl-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px 0 0;
+  }
+  .tl-finale .tl-step-mark {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tl-finale .tl-foot-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .tl-finale .tl-foot-links {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tl-finale .tl-copy[data-status="copied"] svg {
+    animation: tl-finale-fill 320ms var(--tl-ease);
+  }
+}
+@keyframes tl-finale-fill {
+  from {
+    opacity: 0.3;
+    transform: rotate(-50deg) scale(0.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-finale .tl-horizon .tl-horizon-glow {
+    opacity: 0.7;
+    transform: none;
+    transition: none;
+  }
+  .tl-finale .tl-finale-actions a,
+  .tl-finale .tl-copy {
+    transition: none;
+  }
+}

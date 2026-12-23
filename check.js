@@ -21,8 +21,8 @@ try {
   const base = process.env.SITE || "http://localhost:5180";
   await p.goto(base, { waitUntil: "networkidle" });
   await p.locator('.player [aria-label="Pause"]').click();
-  await p.locator('[aria-label="Next animation"]').click();
-  await p.locator('[aria-label="Play"]').click();
+  await p.locator('.player [aria-label="Next segment"]').click();
+  await p.locator('.player [aria-label="Play"]').click();
   await p.locator(".caption button").first().click();
   await p.reload();
   await p.locator('a[href="/saved"]').first().click();

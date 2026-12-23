@@ -1,0 +1,61 @@
+.tl-fruit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tl-fruit > .tl-fruit-still,
+.tl-fruit > .tl-fruit-host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tl-fruit > .tl-fruit-still > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tl-fruit > .tl-fruit-host > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The still holds while the canvas arrives, so the page never shows through
+   both layers at once. Hidden afterwards so it stops painting. */
+.tl-fruit > .tl-fruit-host {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.tl-fruit > .tl-fruit-still {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 360ms ease;
+}
+
+.tl-fruit.is-live > .tl-fruit-host {
+  opacity: 1;
+}
+
+.tl-fruit.is-live > .tl-fruit-still {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 360ms ease 240ms,
+    visibility 0s linear 600ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-fruit > .tl-fruit-host,
+  .tl-fruit > .tl-fruit-still,
+  .tl-fruit.is-live > .tl-fruit-still {
+    transition: none;
+  }
+}
