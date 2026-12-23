@@ -1,6 +1,34 @@
 "use client";
 import React, { useState } from "react";
-import { Send } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Send = (props) => (
+  <BridleIcon {...props}>
+    <path d="M3.5 10.5 20.5 3.5 15 20.5l-3.8-6.7ZM20.5 3.5 11.2 13.8 3.5 10.5Z" />
+  </BridleIcon>
+);
 function Identicon({ address, size = 40 }) {
   let h = 2166136261;
   const bits = [];

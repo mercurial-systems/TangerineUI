@@ -1,6 +1,57 @@
 "use client";
 import React from "react";
-import { Inbox } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+function Inbox(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}1`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M3 13h5l1.5 2.5h5L16 13h5v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <path d="M9.5 4.5h5a1 1 0 0 1 1 1v3.5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-3.5a1 1 0 0 1 1 -1Z" />
+      <g mask={`url(#${id}1)`}>
+        <path d="M3 13l2.6-6.6A2 2 0 0 1 7.5 5h1M15.5 5h1a2 2 0 0 1 1.9 1.4L21 13" />
+      </g>
+      <path d="M3 13h5l1.5 2.5h5L16 13h5v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+    </BridleIcon>
+  );
+}
 
 export default function EmptyState({
   title = "Inbox zero",

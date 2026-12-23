@@ -1,6 +1,112 @@
 "use client";
 import React, { useState } from "react";
-import { Boxes, Users, Rocket, Check } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+function Boxes(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}0`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M12.34 12.6L16.5 15L16.5 19.8L12.34 17.4ZM20.66 12.6L16.5 15L16.5 19.8L20.66 17.4ZM16.5 10.2L20.66 12.6L16.5 15L12.34 12.6Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <g mask={`url(#${id}0)`}>
+        <path d="M3.34 6.6L7.5 9L7.5 13.8L3.34 11.4ZM11.66 6.6L7.5 9L7.5 13.8L11.66 11.4ZM7.5 4.2L11.66 6.6L7.5 9L3.34 6.6Z" />
+      </g>
+      <path d="M12.34 12.6L16.5 15L16.5 19.8L12.34 17.4ZM20.66 12.6L16.5 15L16.5 19.8L20.66 17.4ZM16.5 10.2L20.66 12.6L16.5 15L12.34 12.6ZM11.2 12.6l1.6 .9" />
+    </BridleIcon>
+  );
+}
+function Users(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}0`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M5.5 8a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM2.5 20a6.5 6.5 0 0 1 13 0Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <mask
+        id={`${id}1`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M5.5 8a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM2.5 20a6.5 6.5 0 0 1 13 0Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <g mask={`url(#${id}0)`}>
+        <path d="M13 8.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z" />
+      </g>
+      <g mask={`url(#${id}1)`}>
+        <path d="M13.5 15.2A5.5 5.5 0 0 1 21.5 19.6V20H16Z" />
+      </g>
+      <path d="M5.5 8a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM2.5 20a6.5 6.5 0 0 1 13 0Z" />
+    </BridleIcon>
+  );
+}
+const Rocket = (props) => (
+  <BridleIcon {...props}>
+    <path d="M7 12.5 4 15.5V19l3-2.5ZM17 12.5l3 3V19l-3-2.5ZM10 17c0 2 1 3.5 2 4.5 1-1 2-2.5 2-4.5ZM12 2.5c3.5 2.2 5 5.8 5 9.5v4.5H7V12c0-3.7 1.5-7.3 5-9.5ZM10 9.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z" />
+  </BridleIcon>
+);
+const Check = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4.4 12.3l5.3 5.3L19.6 6.7" />
+  </BridleIcon>
+);
 const cn = (...tokens) => tokens.filter(Boolean).join(" ");
 function Meter({ v, className, color }) {
   return (

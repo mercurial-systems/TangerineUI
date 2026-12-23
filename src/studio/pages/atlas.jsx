@@ -10,7 +10,7 @@ import {
   FileUp,
   Undo2,
   Search,
-} from "lucide-react";
+} from "../../icons.jsx";
 import { Identicon, useStore, Save, CopyText, ImportText } from "../shared";
 const seed = [
   [

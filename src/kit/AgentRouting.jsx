@@ -1,6 +1,39 @@
 "use client";
 import React, { useState } from "react";
-import { Workflow, ArrowDown } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Workflow = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4.5 3h4a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1 -1.5 1.5h-4a1.5 1.5 0 0 1 -1.5 -1.5v-3a1.5 1.5 0 0 1 1.5 -1.5ZM15.5 15h4a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1 -1.5 1.5h-4a1.5 1.5 0 0 1 -1.5 -1.5v-3a1.5 1.5 0 0 1 1.5 -1.5ZM14.5 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM10 6h4.5M6.5 9v6.5a2 2 0 0 0 2 2H14" />
+  </BridleIcon>
+);
+const ArrowDown = (props) => (
+  <BridleIcon {...props}>
+    <path d="M12 4v15M6 13l6 6 6-6" />
+  </BridleIcon>
+);
 function Identicon({ address, size = 40 }) {
   let h = 2166136261;
   const bits = [];

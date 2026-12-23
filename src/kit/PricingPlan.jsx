@@ -1,6 +1,67 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import { Layers, Check, ArrowRight } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+function Layers(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}1`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M12 3 21 8l-9 5-9-5Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <path d="M3 16.5l9 5 9-5" />
+      <g mask={`url(#${id}1)`}>
+        <path d="M3 12.5l9 5 9-5" />
+      </g>
+      <path d="M12 3 21 8l-9 5-9-5Z" />
+    </BridleIcon>
+  );
+}
+const Check = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4.4 12.3l5.3 5.3L19.6 6.7" />
+  </BridleIcon>
+);
+const ArrowRight = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4 12h15M13 6l6 6-6 6" />
+  </BridleIcon>
+);
 function Terrain({ paused = false }) {
   const ref = useRef(null);
   useEffect(() => {

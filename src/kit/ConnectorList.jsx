@@ -1,6 +1,94 @@
 "use client";
 import React, { useState } from "react";
-import { Cable, CalendarDays, Files } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+function Cable(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}1`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M18.5 14.5h2a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-2a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <path d="M4.5 2.5h2a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-2a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5Z" />
+      <g mask={`url(#${id}1)`}>
+        <path d="M5.5 9.5v4a3.5 3.5 0 0 0 7 0v-3a3.5 3.5 0 0 1 7 0v4" />
+      </g>
+      <path d="M18.5 14.5h2a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-2a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5Z" />
+    </BridleIcon>
+  );
+}
+const CalendarDays = (props) => (
+  <BridleIcon {...props}>
+    <path d="M5.5 4.5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1 -2.5 2.5h-13a2.5 2.5 0 0 1 -2.5 -2.5v-11a2.5 2.5 0 0 1 2.5 -2.5ZM3 9.5h18M8 3v3M16 3v3" />
+    <path d="M7.5 13.5h.01" strokeWidth="1.8" />
+    <path d="M10.5 13.5h.01" strokeWidth="1.8" />
+    <path d="M7.5 17h.01" strokeWidth="1.8" />
+    <path d="M10.5 17h.01" strokeWidth="1.8" />
+    <path d="M14.5 12.5h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1Z" />
+  </BridleIcon>
+);
+function Files(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}0`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M6.2 6.5h7.6a2.2 2.2 0 0 1 2.2 2.2v10.1a2.2 2.2 0 0 1 -2.2 2.2h-7.6a2.2 2.2 0 0 1 -2.2 -2.2v-10.1a2.2 2.2 0 0 1 2.2 -2.2Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <g mask={`url(#${id}0)`}>
+        <path d="M7.5 3.5H16a3 3 0 0 1 3 3V17" />
+      </g>
+      <path d="M6.2 6.5h7.6a2.2 2.2 0 0 1 2.2 2.2v10.1a2.2 2.2 0 0 1 -2.2 2.2h-7.6a2.2 2.2 0 0 1 -2.2 -2.2v-10.1a2.2 2.2 0 0 1 2.2 -2.2ZM7 11h6M7 14h6M7 17h4" />
+    </BridleIcon>
+  );
+}
 
 export default function ConnectorList({
   items = ["Documents", "Calendar"],

@@ -1,6 +1,56 @@
 "use client";
 import React, { useState } from "react";
-import { Thermometer } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+function Thermometer(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}0`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M8.5 17.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <g mask={`url(#${id}0)`}>
+        <path d="M12 3h0a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1 -2.5 2.5h0a2.5 2.5 0 0 1 -2.5 -2.5v-8a2.5 2.5 0 0 1 2.5 -2.5Z" />
+      </g>
+      <path d="M8.5 17.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM12 15V8.5M17 6h2.5M17 9.5h2.5M17 13h2.5" />
+    </BridleIcon>
+  );
+}
 
 export default function TemperatureDial({ onChange } = {}) {
   const [v, set] = useState(0.7);

@@ -1,6 +1,75 @@
 "use client";
 import React from "react";
-import { ShoppingCart } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+function ShoppingCart(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}0`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M6.2 7h14.3l-2 8H8Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <mask
+        id={`${id}1`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M6.2 7h14.3l-2 8H8Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <g mask={`url(#${id}0)`}>
+        <path d="M12 2.5h2.5a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2.5a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1Z" />
+      </g>
+      <g mask={`url(#${id}1)`}>
+        <path d="M2.5 4h2.4l3.1 11" />
+      </g>
+      <path d="M6.2 7h14.3l-2 8H8ZM7.8 19a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0ZM15.3 19a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0Z" />
+    </BridleIcon>
+  );
+}
 
 export default function BrutalistButton({ label = "Shop now", onClick } = {}) {
   return (

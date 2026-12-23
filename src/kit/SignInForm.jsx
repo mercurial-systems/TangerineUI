@@ -1,6 +1,50 @@
 "use client";
 import React, { useState } from "react";
-import { Fingerprint, EyeOff, Eye, ArrowRight } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Fingerprint = (props) => (
+  <BridleIcon {...props}>
+    <path d="M5 17.5c-.5-1.6-1-3.4-1-5.5a8 8 0 0 1 16 0c0 1-.1 2-.2 3M19.4 18c-.2.7-.5 1.4-.8 2M8.5 20.5c-.6-2.3-.9-4.7-.9-8.5a4.4 4.4 0 0 1 8.8 0c0 3.2-.4 6-1.2 8.5M12 12v2.5c0 2.3.3 4.3 1 6.5" />
+  </BridleIcon>
+);
+const EyeOff = (props) => (
+  <BridleIcon {...props}>
+    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM4 4l16 16" />
+  </BridleIcon>
+);
+const Eye = (props) => (
+  <BridleIcon {...props}>
+    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z" />
+    <path d="M12 12h.01" strokeWidth="2.6" />
+  </BridleIcon>
+);
+const ArrowRight = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4 12h15M13 6l6 6-6 6" />
+  </BridleIcon>
+);
 
 export default function SignInForm({ onLogin } = {}) {
   const [visible, toggle] = useState(false);

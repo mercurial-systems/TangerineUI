@@ -1,6 +1,39 @@
 "use client";
 import React, { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const ChevronLeft = (props) => (
+  <BridleIcon {...props}>
+    <path d="M15 6l-6 6 6 6" />
+  </BridleIcon>
+);
+const ChevronRight = (props) => (
+  <BridleIcon {...props}>
+    <path d="M9 6l6 6-6 6" />
+  </BridleIcon>
+);
 
 export default function Pagination({
   items = ["1", "2", "3", "4", "5"],

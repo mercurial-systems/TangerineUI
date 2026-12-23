@@ -1,5 +1,5 @@
 import React from "react";
-import { Play, Check, Split, Bookmark, Trash2, RotateCcw } from "lucide-react";
+import { Play, Check, Split, Bookmark, Trash2, RotateCcw } from "../../icons.jsx";
 import { Identicon, CopyText, useStore, Save } from "../shared";
 const seed = {
   prompt: "Introduce a new camera for street photographers.",

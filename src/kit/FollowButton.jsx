@@ -1,6 +1,80 @@
 "use client";
 import React, { useState } from "react";
-import { Check, UserPlus } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Check = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4.4 12.3l5.3 5.3L19.6 6.7" />
+  </BridleIcon>
+);
+function UserPlus(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}0`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M14.9 16.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <mask
+        id={`${id}1`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M14.9 16.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <g mask={`url(#${id}0)`}>
+        <path d="M6.2 8a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0Z" />
+      </g>
+      <g mask={`url(#${id}1)`}>
+        <path d="M3 20a7 7 0 0 1 14 0Z" />
+      </g>
+      <path d="M14.9 16.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM18.5 14.9v3.2M16.9 16.5h3.2" />
+    </BridleIcon>
+  );
+}
 function Identicon({ address, size = 40 }) {
   let h = 2166136261;
   const bits = [];
@@ -88,7 +162,7 @@ export default function FollowButton({ onChange } = {}) {
         }}
       >
         <Identicon address="Follow" size={28} />
-        {v ? <Check size={19} fill="currentColor" /> : <UserPlus size={19} />}
+        {v ? <Check size={19} /> : <UserPlus size={19} />}
         {v ? "Following" : "Follow"}
       </button>
     </div>

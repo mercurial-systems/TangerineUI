@@ -1,6 +1,39 @@
 "use client";
 import React, { useState } from "react";
-import { VolumeX, Volume2 } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const VolumeX = (props) => (
+  <BridleIcon {...props}>
+    <path d="M3.5 9.5h3l5-4.2v13.4l-5-4.2h-3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1ZM15 9.5l5 5M20 9.5l-5 5" />
+  </BridleIcon>
+);
+const Volume2 = (props) => (
+  <BridleIcon {...props}>
+    <path d="M3.5 9.5h3l5-4.2v13.4l-5-4.2h-3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1ZM15 9a4 4 0 0 1 0 6M17.8 6.3a8 8 0 0 1 0 11.4" />
+  </BridleIcon>
+);
 
 export default function MuteControl({ onChange } = {}) {
   const [v, set] = useState(0);

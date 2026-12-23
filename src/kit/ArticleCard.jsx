@@ -1,6 +1,34 @@
 "use client";
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const ArrowUpRight = (props) => (
+  <BridleIcon {...props}>
+    <path d="M6 18 17.5 6.5M9 6h9v9" />
+  </BridleIcon>
+);
 
 export default function ArticleCard({
   src = "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=540&q=85",

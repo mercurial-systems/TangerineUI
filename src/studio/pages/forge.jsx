@@ -10,7 +10,7 @@ import {
   FolderOpen,
   FileUp,
   RotateCcw,
-} from "lucide-react";
+} from "../../icons.jsx";
 import {
   Tabs,
   useStore,

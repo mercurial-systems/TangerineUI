@@ -1,6 +1,75 @@
 "use client";
 import React from "react";
-import { WandSparkles } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+function WandSparkles(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}0`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M13 9l1.5-1.5 2 2L15 11ZM18 2.7Q18.78 4.72 20.8 5.5Q18.78 6.28 18 8.3Q17.22 6.28 15.2 5.5Q17.22 4.72 18 2.7Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <mask
+        id={`${id}1`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M18 2.7Q18.78 4.72 20.8 5.5Q18.78 6.28 18 8.3Q17.22 6.28 15.2 5.5Q17.22 4.72 18 2.7ZM19.5 11.9Q19.95 13.05 21.1 13.5Q19.95 13.95 19.5 15.1Q19.05 13.95 17.9 13.5Q19.05 13.05 19.5 11.9Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <g mask={`url(#${id}0)`}>
+        <path d="M3.5 18.5 13 9l2 2-9.5 9.5Z" />
+      </g>
+      <g mask={`url(#${id}1)`}>
+        <path d="M13 9l1.5-1.5 2 2L15 11Z" />
+      </g>
+      <path d="M18 2.7Q18.78 4.72 20.8 5.5Q18.78 6.28 18 8.3Q17.22 6.28 15.2 5.5Q17.22 4.72 18 2.7ZM9 3.4Q9.45 4.55 10.6 5Q9.45 5.45 9 6.6Q8.55 5.45 7.4 5Q8.55 4.55 9 3.4ZM19.5 11.9Q19.95 13.05 21.1 13.5Q19.95 13.95 19.5 15.1Q19.05 13.95 17.9 13.5Q19.05 13.05 19.5 11.9Z" />
+    </BridleIcon>
+  );
+}
 
 export default function GradientButton({ label = "Create", onClick } = {}) {
   return (

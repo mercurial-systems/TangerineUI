@@ -7,7 +7,35 @@ import React, {
   useRef,
   useId,
 } from "react";
-import { ShieldCheck } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const ShieldCheck = (props) => (
+  <BridleIcon {...props}>
+    <path d="M12 2.8 19.5 5.5v6c0 4.7-3.2 8.4-7.5 9.9-4.3-1.5-7.5-5.2-7.5-9.9v-6ZM8.5 12l2.5 2.5 4.5-5" />
+  </BridleIcon>
+);
 const cn = (...tokens) => tokens.filter(Boolean).join(" ");
 function Seg({ value, onChange, opts, mono, className }) {
   return (

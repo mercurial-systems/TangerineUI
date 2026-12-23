@@ -1,6 +1,34 @@
 "use client";
 import React, { useState } from "react";
-import { MoveHorizontal } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const MoveHorizontal = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4.5 8H19M15 4l4 4-4 4M19.5 16H5M9 12l-4 4 4 4" />
+  </BridleIcon>
+);
 
 export default function BeforeAfter({
   src = "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=540&q=85",

@@ -1,6 +1,34 @@
 "use client";
 import React from "react";
-import { Ticket } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Ticket = (props) => (
+  <BridleIcon {...props}>
+    <path d="M5 6h8.5L12.5 7.5L13.5 9L12.5 10.5L13.5 12L12.5 13.5L13.5 15L12.5 16.5L13.5 18H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM8.2 9.2L8.91 11.03L10.86 11.13L9.34 12.37L9.85 14.27L8.2 13.2L6.55 14.27L7.06 12.37L5.54 11.13L7.49 11.03ZM16.5 6H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.5L15.5 16.5L16.5 15L15.5 13.5L16.5 12L15.5 10.5L16.5 9L15.5 7.5L16.5 6ZM18.3 9.5v5" />
+  </BridleIcon>
+);
 
 export default function EventTicket({
   date = "OCT 24 · 19:00",

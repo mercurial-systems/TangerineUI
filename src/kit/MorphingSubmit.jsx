@@ -1,6 +1,39 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import { LoaderCircle, Check } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const LoaderCircle = (props) => (
+  <BridleIcon {...props}>
+    <path d="M9.8 4.5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM15.27 6.7a2.03 2.03 0 1 0 4.06 0a2.03 2.03 0 1 0 -4.06 0ZM17.64 12a1.86 1.86 0 1 0 3.72 0a1.86 1.86 0 1 0 -3.72 0ZM15.61 17.3a1.69 1.69 0 1 0 3.38 0a1.69 1.69 0 1 0 -3.38 0ZM10.48 19.5a1.52 1.52 0 1 0 3.04 0a1.52 1.52 0 1 0 -3.04 0ZM5.35 17.3a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0ZM3.32 12a1.18 1.18 0 1 0 2.36 0a1.18 1.18 0 1 0 -2.36 0ZM5.69 6.7a1.01 1.01 0 1 0 2.02 0a1.01 1.01 0 1 0 -2.02 0Z" />
+  </BridleIcon>
+);
+const Check = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4.4 12.3l5.3 5.3L19.6 6.7" />
+  </BridleIcon>
+);
 
 export default function MorphingSubmit({
   label = "Save changes",

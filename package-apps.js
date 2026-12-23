@@ -8,14 +8,17 @@ export function packageApps(files) {
   for (const app of apps) {
     const project = {
       "config.json": JSON.stringify(app, null, 2),
-      "Workspace.jsx": text("Workspace.jsx"),
-      "assistant.js": text("assistant.js"),
-      "Page.jsx": text("pages/" + app.id + ".jsx").replace(
-        "../shared",
-        "./shared",
+      "Workspace.jsx": text("Workspace.jsx").replace(
+        "../icons.jsx",
+        "./icons.jsx",
       ),
+      "assistant.js": text("assistant.js"),
+      "Page.jsx": text("pages/" + app.id + ".jsx")
+        .replace("../shared", "./shared")
+        .replace("../../icons.jsx", "./icons.jsx"),
+      "icons.jsx": fs.readFileSync("src/icons.jsx", "utf8"),
       "system.jsx": text("system.jsx"),
-      "shared.jsx": text("shared.jsx"),
+      "shared.jsx": text("shared.jsx").replace("../icons.jsx", "./icons.jsx"),
       "workspace.css": text("workspace.css"),
       "vite.config.js": text("server.js"),
       LICENSE: fs.readFileSync("LICENSE", "utf8"),
@@ -39,7 +42,6 @@ createRoot(document.getElementById("root")).render(<Workspace app={app} Page={Pa
           dependencies: {
             react: "^19.0.0",
             "react-dom": "^19.0.0",
-            "lucide-react": "^0.550.0",
             vite: "^8.0.0",
           },
         },

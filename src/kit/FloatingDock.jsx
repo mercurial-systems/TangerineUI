@@ -1,6 +1,54 @@
 "use client";
 import React, { useState } from "react";
-import { House, Search, Plus, Heart, User } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const House = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4 10.5 12 4l8 6.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM11 14h2a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-2a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5Z" />
+  </BridleIcon>
+);
+const Search = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0ZM15.4 15.4 20.5 20.5" />
+  </BridleIcon>
+);
+const Plus = (props) => (
+  <BridleIcon {...props}>
+    <path d="M12 5v14M5 12h14" />
+  </BridleIcon>
+);
+const Heart = (props) => (
+  <BridleIcon {...props}>
+    <path d="M12 20.5S3.5 15.5 3.5 9.3A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 8.5 2c0 6.2-8.5 11.2-8.5 11.2Z" />
+  </BridleIcon>
+);
+const User = (props) => (
+  <BridleIcon {...props}>
+    <path d="M7.8 8a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0ZM4 20.5a8 8 0 0 1 16 0Z" />
+  </BridleIcon>
+);
 
 export default function FloatingDock({
   labels = ["Home", "Find", "Create", "Likes", "Account"],

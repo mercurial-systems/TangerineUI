@@ -1,6 +1,34 @@
 "use client";
 import React, { useState } from "react";
-import { Bookmark } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Bookmark = (props) => (
+  <BridleIcon {...props}>
+    <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4.5L6 21ZM12 6.6Q12.9 8.9 15.2 9.8Q12.9 10.7 12 13Q11.1 10.7 8.8 9.8Q11.1 8.9 12 6.6Z" />
+  </BridleIcon>
+);
 
 export default function BookmarkToggle({ onChange } = {}) {
   const [v, set] = useState(0);

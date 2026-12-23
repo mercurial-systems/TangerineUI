@@ -1,6 +1,34 @@
 "use client";
 import React from "react";
-import { Zap } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Zap = (props) => (
+  <BridleIcon {...props}>
+    <path d="M14 2.5 6.5 13H11l-2.2 7.5L17.5 9.5H13l2.5-7ZM2.5 21.5h4.5M11 21.5h10.5M4.5 17.5l1.8 1.3M14.5 17.5l-1.6 1.6" />
+  </BridleIcon>
+);
 
 export default function NeonButton({ label = "Connect", onClick } = {}) {
   return (

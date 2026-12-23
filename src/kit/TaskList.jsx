@@ -1,6 +1,34 @@
 "use client";
 import React, { useState } from "react";
-import { ListChecks } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const ListChecks = (props) => (
+  <BridleIcon {...props}>
+    <path d="M3.5 6.5 5 8l3-3M3.5 12.5 5 14l3-3M4.7 16.5h2.1a1.2 1.2 0 0 1 1.2 1.2v2.1a1.2 1.2 0 0 1 -1.2 1.2h-2.1a1.2 1.2 0 0 1 -1.2 -1.2v-2.1a1.2 1.2 0 0 1 1.2 -1.2ZM11 6.5h9M11 12.5h9M11 18.75h9" />
+  </BridleIcon>
+);
 const cn = (...tokens) => tokens.filter(Boolean).join(" ");
 function Meter({ v, className, color }) {
   return (

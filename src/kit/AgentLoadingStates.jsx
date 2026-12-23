@@ -1,6 +1,86 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { BrainCircuit, Search, PenLine } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+function BrainCircuit(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}1`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M17.1 10.5a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0ZM17.1 13.5a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <mask
+        id={`${id}2`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M17.1 13.5a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <path d="M12 4.5a3 3 0 0 0-5.5 1.2A3.5 3.5 0 0 0 4 10a3.5 3.5 0 0 0 1 5.5 3.5 3.5 0 0 0 4 4 3 3 0 0 0 3-1Z" />
+      <g mask={`url(#${id}1)`}>
+        <path d="M12 7.5h3l2 2M12 12h5M12 16.5h3l2-2" />
+      </g>
+      <g mask={`url(#${id}2)`}>
+        <path d="M17.1 10.5a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0Z" />
+      </g>
+      <path d="M17.1 13.5a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0Z" />
+    </BridleIcon>
+  );
+}
+const Search = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0ZM15.4 15.4 20.5 20.5" />
+  </BridleIcon>
+);
+const PenLine = (props) => (
+  <BridleIcon {...props}>
+    <path d="M15 4.5l4.5 4.5L9 19.5l-5.5 1 1-5.5ZM4.5 15l4.5 4.5-5.5 1ZM13 6.5l4.5 4.5" />
+  </BridleIcon>
+);
 
 export default function AgentLoadingStates({
   labels = ["Thinking", "Searching", "Composing"],

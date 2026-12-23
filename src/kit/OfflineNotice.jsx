@@ -1,6 +1,41 @@
 "use client";
 import React, { useState } from "react";
-import { WifiOff, X } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const WifiOff = (props) => (
+  <BridleIcon {...props}>
+    <path d="M3.51 10.01A12 12 0 0 1 20.49 10.01M6.34 12.84A8 8 0 0 1 17.66 12.84M9.17 15.67A4 4 0 0 1 14.83 15.67" />
+    <path d="M12 18.5h.01" strokeWidth="3" />
+    <path d="M4 3.5l16 17" />
+  </BridleIcon>
+);
+const X = (props) => (
+  <BridleIcon {...props}>
+    <path d="M6 6l12 12M18 6L6 18" />
+  </BridleIcon>
+);
 
 export default function OfflineNotice({
   message = "You are offline",

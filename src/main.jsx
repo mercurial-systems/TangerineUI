@@ -35,7 +35,7 @@ import {
   Loader,
   Image,
   Bell,
-} from "lucide-react";
+} from "./icons.jsx";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/bricolage-grotesque/standard.css";
 import "@fontsource/instrument-serif/400-italic.css";
@@ -158,7 +158,7 @@ import {
   Maximize2,
   Minimize2,
   ExternalLink,
-} from "lucide-react";
+} from "./icons.jsx";
 const featured = [
   "Silk Waves",
   "Photo Stack",
@@ -218,7 +218,7 @@ const all = [
 ];
 import Workspace from "./studio/Workspace";
 import apps from "./studio/apps.json";
-import { Bot, Boxes, Sparkles, AppWindow } from "lucide-react";
+import { Bot, Boxes, Sparkles, AppWindow } from "./icons.jsx";
 const pages = import.meta.glob("./studio/pages/*.jsx", {
   import: "default",
   eager: true,
@@ -303,13 +303,13 @@ function Apps({ id }) {
       </>
     );
   const sources = {
-    "Page.jsx": pageSources["./studio/pages/" + app.id + ".jsx"].replace(
-      "../shared",
-      "./shared",
-    ),
-    "shared.jsx": shared,
+    "Page.jsx": pageSources["./studio/pages/" + app.id + ".jsx"]
+      .replace("../shared", "./shared")
+      .replace("../../icons.jsx", "./icons.jsx"),
+    "shared.jsx": shared.replace("../icons.jsx", "./icons.jsx"),
     "system.jsx": systemCode,
-    "Workspace.jsx": workspaceSource,
+    "icons.jsx": iconSource,
+    "Workspace.jsx": workspaceSource.replace("../icons.jsx", "./icons.jsx"),
     "assistant.js": assistantSource,
     "workspace.css": workspaceStyle,
     "vite.config.js": serverSource,
@@ -444,6 +444,7 @@ const pageSources = import.meta.glob("./studio/pages/*.jsx", {
 import systemCode from "./studio/system.jsx?raw";
 import shared from "./studio/shared.jsx?raw";
 import workspaceSource from "./studio/Workspace.jsx?raw";
+import iconSource from "./icons.jsx?raw";
 import workspaceStyle from "./studio/workspace.css?raw";
 import serverSource from "./studio/server.js?raw";
 
@@ -785,7 +786,7 @@ function Guide() {
       <Snippet
         title="Terminal"
         value={
-          "npm create vite@latest my-app -- --template react\ncd my-app\nnpm install\nnpm install lucide-react\nnpm run dev"
+          "npm create vite@latest my-app -- --template react\ncd my-app\nnpm install\nnpm run dev"
         }
       />
       <h2>2. Add a component</h2>
@@ -866,7 +867,6 @@ function Details({ item: i, saved, save }) {
         " />\n  </div>"
       : "<" + i.name + props + " />") +
     "\n}";
-  const lucide = i.source.includes("lucide-react");
   useEffect(() => {
     function escape(e) {
       if (e.key === "Escape") expand(false);
@@ -1054,13 +1054,10 @@ function Details({ item: i, saved, save }) {
       )}
       <h2>Installation</h2>
       <p>
-        Save <b>{i.name}.jsx</b> next to your page in a React project.{" "}
-        {lucide
-          ? "Install the icon package below."
-          : "No additional packages required."}{" "}
+        Save <b>{i.name}.jsx</b> next to your page in a React project. No
+        additional packages required.{" "}
         <a href="/docs">Setup guide ↗</a>
       </p>
-      {lucide && <Snippet title="Terminal" value="npm install lucide-react" />}
       <Snippet value={use} />
       {i.fields.length > 0 && (
         <>

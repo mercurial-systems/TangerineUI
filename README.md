@@ -14,7 +14,7 @@ You can use the same code. Each component lives in a single JSX file with its st
 
 ## Use a component
 
-Copy [CopyButton.jsx](src/kit/CopyButton.jsx) into your React project. This component uses Lucide icons, so install them with `npm install lucide-react`.
+Copy [CopyButton.jsx](src/kit/CopyButton.jsx) into your React project. Its [Bridle](https://bridle.verity.dev) icons are drawn inside the file, so there is no icon package to install.
 
 ```jsx
 import CopyButton from "./CopyButton";

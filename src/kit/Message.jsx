@@ -1,6 +1,39 @@
 "use client";
 import React, { useState } from "react";
-import { ThumbsUp, RefreshCw } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const ThumbsUp = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4.5 10h1a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1 -1.5 1.5h-1a1.5 1.5 0 0 1 -1.5 -1.5v-7a1.5 1.5 0 0 1 1.5 -1.5ZM9 10l3.5-6.5a2 2 0 0 1 2.8 1.3L14.5 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H9Z" />
+  </BridleIcon>
+);
+const RefreshCw = (props) => (
+  <BridleIcon {...props}>
+    <path d="M16 5.07A8 8 0 0 1 14.74 19.52M18.32 21.19L14.74 19.52L16.41 15.93M8 18.93A8 8 0 0 1 9.26 4.48M5.68 2.81L9.26 4.48L7.59 8.07" />
+  </BridleIcon>
+);
 function Identicon({ address, size = 40 }) {
   let h = 2166136261;
   const bits = [];

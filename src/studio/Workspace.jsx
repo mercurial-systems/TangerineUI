@@ -8,7 +8,7 @@ import {
   BookOpen,
   Triangle,
   ScanLine,
-} from "lucide-react";
+} from "../icons.jsx";
 import { Terrain, LiveDot } from "./system";
 import "./workspace.css";
 export default function Workspace({

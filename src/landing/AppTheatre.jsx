@@ -5,7 +5,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Download } from "../icons.jsx";
 import SegmentGlyph from "./SegmentGlyph";
 import { useNearView, useReducedMotion } from "./hooks";
 import "./app-theatre.css";

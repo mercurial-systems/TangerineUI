@@ -263,10 +263,6 @@
   color: var(--tl-ink);
   border-bottom-color: var(--tl-peel);
 }
-.tl-bench-needs {
-  font-size: 12px;
-  color: var(--tl-glow);
-}
 .tl-bench-panel {
   height: 300px;
 }

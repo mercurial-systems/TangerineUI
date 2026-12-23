@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useCallback, useRef, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "../icons.jsx";
 import { SEGMENTS } from "./segments.js";
 import SegmentGlyph from "./SegmentGlyph.jsx";
 import { useNearView, useReducedMotion } from "./hooks.js";

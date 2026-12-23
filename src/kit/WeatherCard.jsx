@@ -1,6 +1,80 @@
 "use client";
 import React, { useEffect, useRef } from "react";
-import { MapPin, CloudSun } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const MapPin = (props) => (
+  <BridleIcon {...props}>
+    <path d="M12 21.52C8.75 16.64 5.5 14.05 5.5 9.5A6.5 6.5 0 0 1 18.5 9.5C18.5 14.05 15.25 16.64 12 21.52ZM9.6 9.5a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" />
+  </BridleIcon>
+);
+function CloudSun(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}0`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M6.5 19.5A3.5 3.5 0 0 1 6.22 12.51A4.8 4.8 0 0 1 15.79 13.34A3.2 3.2 0 1 1 17 19.5Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <mask
+        id={`${id}1`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M6.5 19.5A3.5 3.5 0 0 1 6.22 12.51A4.8 4.8 0 0 1 15.79 13.34A3.2 3.2 0 1 1 17 19.5Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <g mask={`url(#${id}0)`}>
+        <path d="M15.5 3.6L15.5 2.2M18.96 5.04L19.95 4.05M20.4 8.5L21.8 8.5M18.96 11.96L19.95 12.95M15.5 13.4L15.5 14.8M12.04 11.96L11.05 12.95M10.6 8.5L9.2 8.5M12.04 5.04L11.05 4.05" />
+      </g>
+      <g mask={`url(#${id}1)`}>
+        <path d="M12.3 8.5a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0Z" />
+      </g>
+      <path d="M6.5 19.5A3.5 3.5 0 0 1 6.22 12.51A4.8 4.8 0 0 1 15.79 13.34A3.2 3.2 0 1 1 17 19.5Z" />
+    </BridleIcon>
+  );
+}
 function Terrain({ paused = false }) {
   const ref = useRef(null);
   useEffect(() => {

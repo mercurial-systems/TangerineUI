@@ -1,6 +1,39 @@
 "use client";
 import React from "react";
-import { Nfc, Cpu } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Nfc = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4.2 7h8.6a2.2 2.2 0 0 1 2.2 2.2v5.6a2.2 2.2 0 0 1 -2.2 2.2h-8.6a2.2 2.2 0 0 1 -2.2 -2.2v-5.6a2.2 2.2 0 0 1 2.2 -2.2ZM5.3 10h1.9a0.8 0.8 0 0 1 0.8 0.8v1.2a0.8 0.8 0 0 1 -0.8 0.8h-1.9a0.8 0.8 0 0 1 -0.8 -0.8v-1.2a0.8 0.8 0 0 1 0.8 -0.8ZM17.5 9a4 4 0 0 1 0 6M20.3 6.8a7.5 7.5 0 0 1 0 10.4" />
+  </BridleIcon>
+);
+const Cpu = (props) => (
+  <BridleIcon {...props}>
+    <path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3M8.5 6h7a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1 -2.5 2.5h-7a2.5 2.5 0 0 1 -2.5 -2.5v-7a2.5 2.5 0 0 1 2.5 -2.5ZM12 8.6Q12.95 11.05 15.4 12Q12.95 12.95 12 15.4Q11.05 12.95 8.6 12Q11.05 11.05 12 8.6Z" />
+  </BridleIcon>
+);
 
 export default function PaymentCard({
   bank = "Tangerine",

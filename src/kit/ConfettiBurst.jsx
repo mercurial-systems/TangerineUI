@@ -1,6 +1,77 @@
 "use client";
 import React, { useState } from "react";
-import { PartyPopper } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+function PartyPopper(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}2`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M18.5 2.3Q19.12 3.88 20.7 4.5Q19.12 5.12 18.5 6.7Q17.88 5.12 16.3 4.5Q17.88 3.88 18.5 2.3Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <mask
+        id={`${id}3`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M18.5 2.3Q19.12 3.88 20.7 4.5Q19.12 5.12 18.5 6.7Q17.88 5.12 16.3 4.5Q17.88 3.88 18.5 2.3Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <path d="M3.5 20.5 8 9l7 7ZM6.2 14.3l3.5 3.5" />
+      <g mask={`url(#${id}2)`}>
+        <path d="M14 11c1.5-1.5 3-1 4.5-2.5M11 3.5c.5 1.5-.5 2 0 3.5" />
+      </g>
+      <g mask={`url(#${id}3)`}>
+        <path d="M14.5 5h.01" strokeWidth="2" />
+      </g>
+      <path d="M20 13h.01" strokeWidth="2" />
+      <path d="M18.5 2.3Q19.12 3.88 20.7 4.5Q19.12 5.12 18.5 6.7Q17.88 5.12 16.3 4.5Q17.88 3.88 18.5 2.3Z" />
+    </BridleIcon>
+  );
+}
 
 export default function ConfettiBurst({ onClick } = {}) {
   const [v, set] = useState(0);

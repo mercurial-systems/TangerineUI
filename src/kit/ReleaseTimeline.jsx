@@ -1,6 +1,44 @@
 "use client";
 import React, { useState } from "react";
-import { Rocket, Minus, Plus } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Rocket = (props) => (
+  <BridleIcon {...props}>
+    <path d="M7 12.5 4 15.5V19l3-2.5ZM17 12.5l3 3V19l-3-2.5ZM10 17c0 2 1 3.5 2 4.5 1-1 2-2.5 2-4.5ZM12 2.5c3.5 2.2 5 5.8 5 9.5v4.5H7V12c0-3.7 1.5-7.3 5-9.5ZM10 9.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z" />
+  </BridleIcon>
+);
+const Minus = (props) => (
+  <BridleIcon {...props}>
+    <path d="M5 12h14" />
+  </BridleIcon>
+);
+const Plus = (props) => (
+  <BridleIcon {...props}>
+    <path d="M12 5v14M5 12h14" />
+  </BridleIcon>
+);
 
 export default function ReleaseTimeline({
   releases = [

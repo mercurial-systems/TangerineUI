@@ -1,6 +1,71 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { Headphones, RotateCcw, Pause, Play } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+function Headphones(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}0`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M4.5 13.5h1a2 2 0 0 1 2 2v3.5a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3.5a2 2 0 0 1 2 -2ZM18.5 13.5h1a2 2 0 0 1 2 2v3.5a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3.5a2 2 0 0 1 2 -2Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <g mask={`url(#${id}0)`}>
+        <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+      </g>
+      <path d="M4.5 13.5h1a2 2 0 0 1 2 2v3.5a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3.5a2 2 0 0 1 2 -2ZM18.5 13.5h1a2 2 0 0 1 2 2v3.5a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3.5a2 2 0 0 1 2 -2ZM9.8 15.8v2.4M12 14.5v5M14.2 15.8v2.4" />
+    </BridleIcon>
+  );
+}
+const RotateCcw = (props) => (
+  <BridleIcon {...props}>
+    <path d="M16 5.07A8 8 0 0 1 14.74 19.52M18.32 21.19L14.74 19.52L16.41 15.93M8 18.93A8 8 0 0 1 9.26 4.48M5.68 2.81L9.26 4.48L7.59 8.07" />
+  </BridleIcon>
+);
+const Pause = (props) => (
+  <BridleIcon {...props}>
+    <path d="M7.5 5h1A1.5 1.5 0 0 1 10 6.5v11A1.5 1.5 0 0 1 8.5 19h-1A1.5 1.5 0 0 1 6 17.5v-11A1.5 1.5 0 0 1 7.5 5ZM15.5 5h1A1.5 1.5 0 0 1 18 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 15.5 5Z" />
+  </BridleIcon>
+);
+const Play = (props) => (
+  <BridleIcon {...props}>
+    <path d="M7 5.7v12.6a1 1 0 0 0 1.5.85l9.8-6.3a1 1 0 0 0 0-1.7L8.5 4.85A1 1 0 0 0 7 5.7Z" />
+  </BridleIcon>
+);
 function LiveDot({ on = true, label }) {
   return (
     <span className="livedot" title={label ?? (on ? "live" : "offline")}>

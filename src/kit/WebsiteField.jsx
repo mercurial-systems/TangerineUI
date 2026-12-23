@@ -1,6 +1,76 @@
 "use client";
 import React from "react";
-import { Globe } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+function Globe(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}1`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M16.5 5.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <mask
+        id={`${id}2`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M16.5 5.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z" />
+      <g mask={`url(#${id}1)`}>
+        <path d="M8.2 12a3.8 9 0 1 0 7.6 0a3.8 9 0 1 0 -7.6 0Z" />
+      </g>
+      <g mask={`url(#${id}2)`}>
+        <path d="M3 12h18M4.8 7.5h14.4M4.8 16.5h14.4" />
+      </g>
+      <path d="M16.5 5.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z" />
+    </BridleIcon>
+  );
+}
 
 export default function WebsiteField({
   label = "Website",

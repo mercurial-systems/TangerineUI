@@ -7,7 +7,7 @@ import {
   ArrowUpRight,
   Circle,
   FileCode2,
-} from "lucide-react";
+} from "../../icons.jsx";
 import {
   Progress,
   Highlight,

@@ -1,6 +1,34 @@
 "use client";
 import React, { useState } from "react";
-import { ArrowDownUp } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const ArrowDownUp = (props) => (
+  <BridleIcon {...props}>
+    <path d="M8 19.5V5M4 9l4-4 4 4M16 4.5V19M12 15l4 4 4-4" />
+  </BridleIcon>
+);
 
 export default function CurrencyConverter({
   base = "USD",

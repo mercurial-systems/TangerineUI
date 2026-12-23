@@ -1,6 +1,49 @@
 "use client";
 import React, { useState } from "react";
-import { Sun, Moon, Monitor, Check } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Sun = (props) => (
+  <BridleIcon {...props}>
+    <path d="M12 2.2L14.53 5.9L18.93 5.07L18.1 9.47L21.8 12L18.1 14.53L18.93 18.93L14.53 18.1L12 21.8L9.47 18.1L5.07 18.93L5.9 14.53L2.2 12L5.9 9.47L5.07 5.07L9.47 5.9ZM7.6 12a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0Z" />
+  </BridleIcon>
+);
+const Moon = (props) => (
+  <BridleIcon {...props}>
+    <path d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0ZM12 3.5a8.5 8.5 0 0 1 0 17a5 8.5 0 0 0 0-17Z" />
+  </BridleIcon>
+);
+const Monitor = (props) => (
+  <BridleIcon {...props}>
+    <path d="M5 3.5h14a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1 -2.5 2.5h-14a2.5 2.5 0 0 1 -2.5 -2.5v-8a2.5 2.5 0 0 1 2.5 -2.5ZM6.5 6.5h11a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-11a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1ZM12 16.5v4M8.5 20.5h7" />
+  </BridleIcon>
+);
+const Check = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4.4 12.3l5.3 5.3L19.6 6.7" />
+  </BridleIcon>
+);
 
 export default function SurveyPoll({
   question = "Preferred theme?",

@@ -1,15 +1,91 @@
 "use client";
 import React, { useState } from "react";
-import {
-  FileText,
-  X,
-  Plus,
-  Sparkles,
-  CodeXml,
-  ChevronDown,
-  Check,
-  ArrowUp,
-} from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const FileText = (props) => (
+  <BridleIcon {...props}>
+    <path d="M7 3h6.5L19 8.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM13.5 3v4a1.5 1.5 0 0 0 1.5 1.5h4M8 11h4M8 14h8M8 17h6" />
+  </BridleIcon>
+);
+const X = (props) => (
+  <BridleIcon {...props}>
+    <path d="M6 6l12 12M18 6L6 18" />
+  </BridleIcon>
+);
+const Plus = (props) => (
+  <BridleIcon {...props}>
+    <path d="M12 5v14M5 12h14" />
+  </BridleIcon>
+);
+function Sparkles(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}0`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M18.5 2.5Q19.34 4.66 21.5 5.5Q19.34 6.34 18.5 8.5Q17.66 6.34 15.5 5.5Q17.66 4.66 18.5 2.5ZM19 15.7Q19.5 17 20.8 17.5Q19.5 18 19 19.3Q18.5 18 17.2 17.5Q18.5 17 19 15.7Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <g mask={`url(#${id}0)`}>
+        <path d="M10 5.5Q12.1 10.9 17.5 13Q12.1 15.1 10 20.5Q7.9 15.1 2.5 13Q7.9 10.9 10 5.5Z" />
+      </g>
+      <path d="M18.5 2.5Q19.34 4.66 21.5 5.5Q19.34 6.34 18.5 8.5Q17.66 6.34 15.5 5.5Q17.66 4.66 18.5 2.5ZM19 15.7Q19.5 17 20.8 17.5Q19.5 18 19 19.3Q18.5 18 17.2 17.5Q18.5 17 19 15.7Z" />
+    </BridleIcon>
+  );
+}
+const CodeXml = (props) => (
+  <BridleIcon {...props}>
+    <path d="M5.5 4h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1 -2.5 2.5h-13a2.5 2.5 0 0 1 -2.5 -2.5v-11a2.5 2.5 0 0 1 2.5 -2.5ZM3 8h18M9.5 11.5 7 14l2.5 2.5M14.5 11.5 17 14l-2.5 2.5M13 11l-2 6" />
+  </BridleIcon>
+);
+const ChevronDown = (props) => (
+  <BridleIcon {...props}>
+    <path d="M6 9l6 6 6-6" />
+  </BridleIcon>
+);
+const Check = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4.4 12.3l5.3 5.3L19.6 6.7" />
+  </BridleIcon>
+);
+const ArrowUp = (props) => (
+  <BridleIcon {...props}>
+    <path d="M12 20V5M6 11l6-6 6 6" />
+  </BridleIcon>
+);
 
 export default function PromptInput({
   placeholder = "Ask anything…",
@@ -70,7 +146,7 @@ export default function PromptInput({
 .f-prompt-input label svg { color:#eee}
 .f-prompt-input button { border-radius:13px; padding:7px 10px}
 .f-prompt-input .primaryAI { border-radius:50%; width:33px; height:33px; padding:0; background:#faf9fc}
-.f-prompt-input .primaryAI svg { color:#19111e; stroke-width:2.6}
+.f-prompt-input .primaryAI svg { color:#19111e; stroke-width:1.4}
 .f-prompt-input button:disabled { opacity:.8}
 .f-prompt-input form>button { overflow-wrap:anywhere; max-width:100%}
 .f-prompt-input { letter-spacing:-.015em}

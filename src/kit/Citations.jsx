@@ -1,6 +1,39 @@
 "use client";
 import React from "react";
-import { BookOpen, ArrowUpRight } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const BookOpen = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2ZM4 20a2 2 0 0 0 2 2h13v-4M14 3v6l2-1.5 2 1.5V3Z" />
+  </BridleIcon>
+);
+const ArrowUpRight = (props) => (
+  <BridleIcon {...props}>
+    <path d="M6 18 17.5 6.5M9 6h9v9" />
+  </BridleIcon>
+);
 
 export default function Citations({
   sources = [

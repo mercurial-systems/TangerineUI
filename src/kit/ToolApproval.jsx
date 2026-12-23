@@ -1,6 +1,56 @@
 "use client";
 import React, { useState } from "react";
-import { Wrench } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+function Wrench(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}0`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M18.5 14.3Q19.4 16.6 21.7 17.5Q19.4 18.4 18.5 20.7Q17.6 18.4 15.3 17.5Q17.6 16.6 18.5 14.3Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <g mask={`url(#${id}0)`}>
+        <path d="M14 3.2a5 5 0 0 0-4.6 6.6l-6 6a2 2 0 0 0 2.8 2.8l6-6a5 5 0 0 0 6.6-4.6l-2.6 2.6-2.8-.4-.4-2.8Z" />
+      </g>
+      <path d="M18.5 14.3Q19.4 16.6 21.7 17.5Q19.4 18.4 18.5 20.7Q17.6 18.4 15.3 17.5Q17.6 16.6 18.5 14.3Z" />
+    </BridleIcon>
+  );
+}
 
 export default function ToolApproval({
   tool = "search_notes",

@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download } from "../icons.jsx";
 import SegmentGlyph from "./SegmentGlyph.jsx";
 import FruitStill from "./fruit/FruitStill.jsx";
-import { useCopy, useNearView } from "./hooks.js";
+import { useNearView } from "./hooks.js";
 import "./finale.css";
 
-const COMMAND = "npm install lucide-react";
-const LABELS = { copied: "Copied", failed: "Copy failed" };
 const LINKS = [
   ["Components", "/components"],
   ["AI", "/ai"],
@@ -16,7 +14,7 @@ const LINKS = [
   ["Saved", "/saved"],
 ];
 
-function Step({ number, text, children }) {
+function Step({ number, text }) {
   return (
     <li className="tl-step">
       <div className="tl-step-mark">
@@ -29,45 +27,8 @@ function Step({ number, text, children }) {
       </div>
       <div className="tl-step-body">
         <p className="tl-step-text">{text}</p>
-        {children}
       </div>
     </li>
-  );
-}
-
-function InstallCommand() {
-  const [status, copy] = useCopy();
-  // The button label resets on a timer; the recovery hint stays until a copy works.
-  const [blocked, setBlocked] = useState(false);
-  useEffect(() => {
-    if (status === "failed") setBlocked(true);
-    if (status === "copied") setBlocked(false);
-  }, [status]);
-
-  let notice = "";
-  if (status === "copied") notice = "Install command copied.";
-  else if (blocked || status === "failed")
-    notice = "Select the command to copy it.";
-
-  return (
-    <>
-      <div className="tl-command">
-        <code>{COMMAND}</code>
-        <button
-          type="button"
-          className="tl-copy"
-          data-status={status || "idle"}
-          aria-label={status ? undefined : "Copy install command"}
-          onClick={() => copy(COMMAND)}
-        >
-          <SegmentGlyph size={16} filled={status === "copied"} />
-          {LABELS[status] || "Copy"}
-        </button>
-      </div>
-      <p className="tl-command-notice" role="status">
-        {notice}
-      </p>
-    </>
   );
 }
 
@@ -116,12 +77,7 @@ export default function Finale({ apps }) {
 
         <ol className="tl-steps" role="list">
           <Step number={1} text="Copy one JSX file into your React project" />
-          <Step
-            number={2}
-            text="Install lucide-react if the component uses icons"
-          >
-            <InstallCommand />
-          </Step>
+          <Step number={2} text="Skip the installs. Bridle icons are built in" />
           <Step number={3} text="Change the props and styles, then ship" />
         </ol>
 

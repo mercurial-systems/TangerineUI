@@ -1,6 +1,34 @@
 "use client";
 import React from "react";
-import { AlarmClock } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const AlarmClock = (props) => (
+  <BridleIcon {...props}>
+    <path d="M3.2 8.2a4 4 0 0 1 5-5ZM20.8 8.2a4 4 0 0 0-5-5ZM4.5 13a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0ZM12 9.5V13l2.5 1.5M7 20l-1.5 1.5M17 20l1.5 1.5" />
+  </BridleIcon>
+);
 
 export default function TimePicker({
   label = "Alarm",

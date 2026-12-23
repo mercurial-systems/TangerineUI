@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Copy, Check, Download } from "lucide-react";
+import { Copy, Check, Download } from "../icons.jsx";
 export function useStore(id, initial, preview) {
   const key = "tangerine.v2." + id;
   const [v, set] = useState(() => {

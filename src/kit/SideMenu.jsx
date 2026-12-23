@@ -1,6 +1,44 @@
 "use client";
 import React, { useState } from "react";
-import { LayoutGrid, ChartColumn, Settings } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const LayoutGrid = (props) => (
+  <BridleIcon {...props}>
+    <path d="M5 3h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2ZM15 3h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2ZM5 13h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2ZM15 13h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2Z" />
+  </BridleIcon>
+);
+const ChartColumn = (props) => (
+  <BridleIcon {...props}>
+    <path d="M5.2 12h1.6a1.2 1.2 0 0 1 1.2 1.2v5.6a1.2 1.2 0 0 1 -1.2 1.2h-1.6a1.2 1.2 0 0 1 -1.2 -1.2v-5.6a1.2 1.2 0 0 1 1.2 -1.2ZM11.2 6h1.6a1.2 1.2 0 0 1 1.2 1.2v11.6a1.2 1.2 0 0 1 -1.2 1.2h-1.6a1.2 1.2 0 0 1 -1.2 -1.2v-11.6a1.2 1.2 0 0 1 1.2 -1.2ZM17.2 9h1.6a1.2 1.2 0 0 1 1.2 1.2v8.6a1.2 1.2 0 0 1 -1.2 1.2h-1.6a1.2 1.2 0 0 1 -1.2 -1.2v-8.6a1.2 1.2 0 0 1 1.2 -1.2ZM3 20.5h18" />
+  </BridleIcon>
+);
+const Settings = (props) => (
+  <BridleIcon {...props}>
+    <path d="M10.43 4.97L10.35 2.54L13.65 2.54L13.57 4.97L15.86 5.92L17.52 4.15L19.85 6.48L18.08 8.14L19.03 10.43L21.46 10.35L21.46 13.65L19.03 13.57L18.08 15.86L19.85 17.52L17.52 19.85L15.86 18.08L13.57 19.03L13.65 21.46L10.35 21.46L10.43 19.03L8.14 18.08L6.48 19.85L4.15 17.52L5.92 15.86L4.97 13.57L2.54 13.65L2.54 10.35L4.97 10.43L5.92 8.14L4.15 6.48L6.48 4.15L8.14 5.92ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z" />
+  </BridleIcon>
+);
 
 export default function SideMenu({
   items = ["Dashboard", "Analytics", "Settings"],

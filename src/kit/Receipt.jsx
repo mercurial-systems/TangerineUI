@@ -1,6 +1,34 @@
 "use client";
 import React from "react";
-import { ReceiptText } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const ReceiptText = (props) => (
+  <BridleIcon {...props}>
+    <path d="M5 3l1.75 1.2L8.5 3l1.75 1.2L12 3l1.75 1.2L15.5 3l1.75 1.2L19 3v18l-1.75-1.2L15.5 21l-1.75-1.2L12 21l-1.75-1.2L8.5 21l-1.75-1.2L5 21ZM8.5 8.5h7M8.5 12h7M8.5 15.5h4M14 15.5h1.5" />
+  </BridleIcon>
+);
 
 export default function Receipt({
   items = [

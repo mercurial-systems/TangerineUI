@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from "react";
-import { ArrowUpRight, RotateCcw } from "lucide-react";
+import { ArrowUpRight, RotateCcw } from "../icons.jsx";
 import SegmentGlyph from "./SegmentGlyph.jsx";
 import { useCopy, useNearView } from "./hooks.js";
 import "./workbench.css";
@@ -433,9 +433,6 @@ export default function Workbench({ entries = [], Preview, pathOf }) {
                 </button>
               ))}
             </div>
-            {entry.source.includes("lucide-react") && (
-              <span className="tl-bench-needs">Needs lucide-react</span>
-            )}
           </div>
           <div
             className="tl-bench-panel"

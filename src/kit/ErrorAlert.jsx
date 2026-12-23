@@ -1,6 +1,39 @@
 "use client";
 import React, { useState } from "react";
-import { CircleAlert, X } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const CircleAlert = (props) => (
+  <BridleIcon {...props}>
+    <path d="M15.67 3.13L20.87 8.33L20.87 15.67L15.67 20.87L8.33 20.87L3.13 15.67L3.13 8.33L8.33 3.13ZM9 9l6 6M15 9l-6 6" />
+  </BridleIcon>
+);
+const X = (props) => (
+  <BridleIcon {...props}>
+    <path d="M6 6l12 12M18 6L6 18" />
+  </BridleIcon>
+);
 
 export default function ErrorAlert({
   message = "Upload failed",

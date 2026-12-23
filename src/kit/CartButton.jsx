@@ -1,6 +1,39 @@
 "use client";
 import React, { useState } from "react";
-import { Check, ShoppingBag } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Check = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4.4 12.3l5.3 5.3L19.6 6.7" />
+  </BridleIcon>
+);
+const ShoppingBag = (props) => (
+  <BridleIcon {...props}>
+    <path d="M5 8h14l-1 12.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20.5ZM9 10.5V6.5a3 3 0 0 1 6 0v4M9.8 15.5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0Z" />
+  </BridleIcon>
+);
 
 export default function CartButton({ onChange } = {}) {
   const [v, set] = useState(0);
@@ -34,7 +67,7 @@ export default function CartButton({ onChange } = {}) {
         }}
       >
         {v ? (
-          <Check size={19} fill="currentColor" />
+          <Check size={19} />
         ) : (
           <ShoppingBag size={19} />
         )}

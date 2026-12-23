@@ -1,6 +1,49 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import { AudioLines, Pause, Play, Upload } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const AudioLines = (props) => (
+  <BridleIcon {...props}>
+    <path d="M3 12 5 10 7 6 9 9 11 4 13 8 15 5.5 17 9.5 19 8 21 12 19 16 17 14.5 15 18.5 13 16 11 20 9 15 7 18 5 14ZM14 3v18" />
+  </BridleIcon>
+);
+const Pause = (props) => (
+  <BridleIcon {...props}>
+    <path d="M7.5 5h1A1.5 1.5 0 0 1 10 6.5v11A1.5 1.5 0 0 1 8.5 19h-1A1.5 1.5 0 0 1 6 17.5v-11A1.5 1.5 0 0 1 7.5 5ZM15.5 5h1A1.5 1.5 0 0 1 18 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 15.5 5Z" />
+  </BridleIcon>
+);
+const Play = (props) => (
+  <BridleIcon {...props}>
+    <path d="M7 5.7v12.6a1 1 0 0 0 1.5.85l9.8-6.3a1 1 0 0 0 0-1.7L8.5 4.85A1 1 0 0 0 7 5.7Z" />
+  </BridleIcon>
+);
+const Upload = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 15V4M7.5 8.5 12 4l4.5 4.5" />
+  </BridleIcon>
+);
 
 export default function VoiceNote({ src = "" } = {}) {
   const [v, set] = useState("");

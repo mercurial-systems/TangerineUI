@@ -1,6 +1,44 @@
 "use client";
 import React, { useState } from "react";
-import { FileCode, Undo2, Check } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const FileCode = (props) => (
+  <BridleIcon {...props}>
+    <path d="M7 3h6.5L19 8.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM13.5 3v4a1.5 1.5 0 0 0 1.5 1.5h4M10 12l-2.5 2.5L10 17M14 12l2.5 2.5L14 17M12.8 11.5l-1.6 6" />
+  </BridleIcon>
+);
+const Undo2 = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11M9 4 4 9l5 5" />
+  </BridleIcon>
+);
+const Check = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4.4 12.3l5.3 5.3L19.6 6.7" />
+  </BridleIcon>
+);
 
 export default function FileDiff({
   file = "theme.css",

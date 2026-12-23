@@ -131,60 +131,6 @@
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
-.tl-finale .tl-command {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  margin-top: 16px;
-}
-.tl-finale .tl-command code {
-  padding: 0;
-  background: none;
-  font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
-  letter-spacing: 0;
-  color: var(--tl-pith);
-  overflow-wrap: anywhere;
-  -webkit-user-select: all;
-  user-select: all;
-}
-.tl-finale .tl-copy {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 136px;
-  height: 44px;
-  margin: 0;
-  padding: 0 12px;
-  border: 1px solid #ffffff3d;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--tl-ink);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 540;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 180ms var(--tl-ease);
-}
-.tl-finale .tl-copy svg {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  color: var(--tl-flesh);
-}
-.tl-finale .tl-copy[data-status="failed"] {
-  border-style: dashed;
-}
-.tl-finale .tl-command-notice {
-  min-height: 20px;
-  margin: 8px 0 0;
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--tl-low);
-}
 
 /* Sunrise: in-flow, so it can never sit under the text */
 .tl-finale .tl-horizon {
@@ -304,8 +250,7 @@
   .tl-finale .tl-finale-actions .tl-finale-download:hover {
     background: var(--tl-flesh);
   }
-  .tl-finale .tl-finale-actions .tl-finale-guide:hover,
-  .tl-finale .tl-copy:hover {
+  .tl-finale .tl-finale-actions .tl-finale-guide:hover {
     background: #ffffff14;
   }
   .tl-finale footer a:hover {
@@ -381,25 +326,13 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .tl-finale .tl-copy[data-status="copied"] svg {
-    animation: tl-finale-fill 320ms var(--tl-ease);
-  }
-}
-@keyframes tl-finale-fill {
-  from {
-    opacity: 0.3;
-    transform: rotate(-50deg) scale(0.6);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .tl-finale .tl-horizon .tl-horizon-glow {
     opacity: 0.7;
     transform: none;
     transition: none;
   }
-  .tl-finale .tl-finale-actions a,
-  .tl-finale .tl-copy {
+  .tl-finale .tl-finale-actions a {
     transition: none;
   }
 }

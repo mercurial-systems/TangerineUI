@@ -1,12 +1,54 @@
 "use client";
 import React, { useState } from "react";
-import {
-  Lightbulb,
-  BookOpen,
-  ListTree,
-  ListChecks,
-  ArrowUpRight,
-} from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Lightbulb = (props) => (
+  <BridleIcon {...props}>
+    <path d="M12 3a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.7V17h6v-.5c0-.7.3-1.3.8-1.7A6.5 6.5 0 0 0 12 3ZM9.5 20h5M10.5 22h3M10.5 12.5 12 10.5l1.5 2M3.5 5.5l1.4 1M20.5 5.5l-1.4 1M2.5 11h1.5M20 11h1.5" />
+  </BridleIcon>
+);
+const BookOpen = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2ZM4 20a2 2 0 0 0 2 2h13v-4M14 3v6l2-1.5 2 1.5V3Z" />
+  </BridleIcon>
+);
+const ListTree = (props) => (
+  <BridleIcon {...props}>
+    <path d="M3.6 6.5a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0ZM3.6 12a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0ZM3.6 17.5a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0ZM9 6.5h11M9 12h11M9 17.5h11" />
+  </BridleIcon>
+);
+const ListChecks = (props) => (
+  <BridleIcon {...props}>
+    <path d="M3.5 6.5 5 8l3-3M3.5 12.5 5 14l3-3M4.7 16.5h2.1a1.2 1.2 0 0 1 1.2 1.2v2.1a1.2 1.2 0 0 1 -1.2 1.2h-2.1a1.2 1.2 0 0 1 -1.2 -1.2v-2.1a1.2 1.2 0 0 1 1.2 -1.2ZM11 6.5h9M11 12.5h9M11 18.75h9" />
+  </BridleIcon>
+);
+const ArrowUpRight = (props) => (
+  <BridleIcon {...props}>
+    <path d="M6 18 17.5 6.5M9 6h9v9" />
+  </BridleIcon>
+);
 
 export default function PromptSuggestions({
   items = ["Summarize my notes", "Generate an outline", "Find action items"],

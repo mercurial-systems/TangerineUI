@@ -1,5 +1,5 @@
 import React, { useId, useMemo, useState } from "react";
-import { ArrowRight, Bookmark } from "lucide-react";
+import { ArrowRight, Bookmark } from "../icons.jsx";
 import SegmentGlyph from "./SegmentGlyph.jsx";
 import { useNearView, useReducedMotion } from "./hooks.js";
 import "./crate.css";

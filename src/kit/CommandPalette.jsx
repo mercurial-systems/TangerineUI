@@ -1,6 +1,34 @@
 "use client";
 import React, { useState, useRef } from "react";
-import { Command } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Command = (props) => (
+  <BridleIcon {...props}>
+    <path d="M7.5 3h9a4.5 4.5 0 0 1 4.5 4.5v9a4.5 4.5 0 0 1 -4.5 4.5h-9a4.5 4.5 0 0 1 -4.5 -4.5v-9a4.5 4.5 0 0 1 4.5 -4.5ZM10.5 10.5H8.5A2 2 0 1 1 10.5 8.5V15.5A2 2 0 1 1 8.5 13.5H15.5A2 2 0 1 1 13.5 15.5V8.5A2 2 0 1 1 15.5 10.5Z" />
+  </BridleIcon>
+);
 const cn = (...tokens) => tokens.filter(Boolean).join(" ");
 function Kbd({ className, ...rest }) {
   return (

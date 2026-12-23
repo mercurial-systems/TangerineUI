@@ -1,6 +1,67 @@
 "use client";
 import React, { useState } from "react";
-import { Mountain, ArrowLeft, ArrowRight } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+function Mountain(props) {
+  const id = React.useId().replace(/\W/g, "");
+  return (
+    <BridleIcon {...props}>
+      <mask
+        id={`${id}2`}
+        maskUnits="userSpaceOnUse"
+        x="-2"
+        y="-2"
+        width="28"
+        height="28"
+      >
+        <path d="M-2-2h28v28H-2Z" fill="#fff" stroke="none" />
+        <path
+          d="M9.8 2.8h4l-1 1.3 1 1.3h-4Z"
+          fill="#000"
+          stroke="#000"
+          strokeWidth="3.6"
+        />
+      </mask>
+      <path d="M2.5 20.5 9.5 7l3.5 6 2.5-3.5 6 10.5ZM7.4 11l1.3.8 1.2-1 1.3 1 .8-.6" />
+      <g mask={`url(#${id}2)`}>
+        <path d="M9.5 7V2.8" />
+      </g>
+      <path d="M9.8 2.8h4l-1 1.3 1 1.3h-4Z" />
+    </BridleIcon>
+  );
+}
+const ArrowLeft = (props) => (
+  <BridleIcon {...props}>
+    <path d="M20 12H5M11 6l-6 6 6 6" />
+  </BridleIcon>
+);
+const ArrowRight = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4 12h15M13 6l6 6-6 6" />
+  </BridleIcon>
+);
 
 export default function FieldJournal({
   brand = "FIELDNOTES",

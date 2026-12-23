@@ -11,7 +11,7 @@ import {
   Sun,
   Disc,
   Orbit,
-} from "lucide-react";
+} from "../../icons.jsx";
 import { Meter, useStore, Save, CopyText, clean } from "../shared";
 const themes = [
   ["Eclipse", Orbit, "After light."],

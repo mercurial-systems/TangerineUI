@@ -1,6 +1,34 @@
 "use client";
 import React, { useState } from "react";
-import { CloudUpload } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const CloudUpload = (props) => (
+  <BridleIcon {...props}>
+    <path d="M7 19a4 4 0 0 1-.8-7.9A6 6 0 0 1 17.7 9.6 4.7 4.7 0 0 1 17 19ZM12 17.5v-6M9.5 13.8 12 11.3l2.5 2.5" />
+  </BridleIcon>
+);
 
 export default function FileDrop({ onSelect } = {}) {
   const [v, set] = useState(0);

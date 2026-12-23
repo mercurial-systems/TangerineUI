@@ -1,6 +1,39 @@
 "use client";
 import React from "react";
-import { Building2, User } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Building2 = (props) => (
+  <BridleIcon {...props}>
+    <path d="M6.5 3h11a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1 -1.5 1.5h-11a1.5 1.5 0 0 1 -1.5 -1.5v-15a1.5 1.5 0 0 1 1.5 -1.5ZM9 7h1M14 7h1M9 10.5h1M14 10.5h1M9 14h1M14 14h1M10.5 17h3a0.5 0.5 0 0 1 0.5 0.5v3a0.5 0.5 0 0 1 -0.5 0.5h-3a0.5 0.5 0 0 1 -0.5 -0.5v-3a0.5 0.5 0 0 1 0.5 -0.5Z" />
+  </BridleIcon>
+);
+const User = (props) => (
+  <BridleIcon {...props}>
+    <path d="M7.8 8a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0ZM4 20.5a8 8 0 0 1 16 0Z" />
+  </BridleIcon>
+);
 
 export default function RadioCards({
   items = ["Personal", "Business"],

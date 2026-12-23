@@ -1,6 +1,34 @@
 "use client";
 import React, { useState } from "react";
-import { Rotate3D } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Rotate3D = (props) => (
+  <BridleIcon {...props}>
+    <path d="M6.37 8.25L12 11.5L12 18L6.37 14.75ZM17.63 8.25L12 11.5L12 18L17.63 14.75ZM12 5L17.63 8.25L12 11.5L6.37 8.25ZM3.5 14.5c0 2.2 3.8 4 8.5 4s8.5-1.8 8.5-4" />
+  </BridleIcon>
+);
 
 export default function FlipCard({
   front = "What is JSX?",

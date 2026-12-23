@@ -14,7 +14,7 @@ import {
   PanelLeft,
   Undo2,
   Check,
-} from "lucide-react";
+} from "../../icons.jsx";
 import { Identicon, useStore, ImportText, CopyText, Save } from "../shared";
 export default function Orbit({ preview, run, mode }) {
   const [threads, save] = useStore(

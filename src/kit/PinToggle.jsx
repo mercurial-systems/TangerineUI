@@ -1,6 +1,39 @@
 "use client";
 import React, { useState } from "react";
-import { Check, Pin } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Check = (props) => (
+  <BridleIcon {...props}>
+    <path d="M4.4 12.3l5.3 5.3L19.6 6.7" />
+  </BridleIcon>
+);
+const Pin = (props) => (
+  <BridleIcon {...props}>
+    <path d="M8.9 2.8h6.2a1.4 1.4 0 0 1 1.4 1.4v0a1.4 1.4 0 0 1 -1.4 1.4h-6.2a1.4 1.4 0 0 1 -1.4 -1.4v0a1.4 1.4 0 0 1 1.4 -1.4ZM9.8 5.6h4.4l.9 4.8 3.4 3.4v1.7H5.5v-1.7l3.4-3.4ZM12 15.5v6" />
+  </BridleIcon>
+);
 
 export default function PinToggle({ onChange } = {}) {
   const [v, set] = useState(0);
@@ -33,7 +66,7 @@ export default function PinToggle({ onChange } = {}) {
           onChange?.(!v);
         }}
       >
-        {v ? <Check size={19} fill="currentColor" /> : <Pin size={19} />}
+        {v ? <Check size={19} /> : <Pin size={19} />}
         {v ? "Unpin" : "Pin"}
       </button>
     </div>

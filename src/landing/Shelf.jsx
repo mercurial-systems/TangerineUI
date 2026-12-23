@@ -1,5 +1,5 @@
 import React, { useId, useMemo, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "../icons.jsx";
 import SegmentGlyph from "./SegmentGlyph";
 import { useNearView } from "./hooks";
 import "./shelf.css";

@@ -1,6 +1,44 @@
 "use client";
 import React from "react";
-import { Keyboard } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const Keyboard = (props) => (
+  <BridleIcon {...props}>
+    <path d="M5 6h14a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1 -2.5 2.5h-14a2.5 2.5 0 0 1 -2.5 -2.5v-7a2.5 2.5 0 0 1 2.5 -2.5Z" />
+    <path d="M6 9.4h.01" strokeWidth="1.8" />
+    <path d="M9 9.4h.01" strokeWidth="1.8" />
+    <path d="M12 9.4h.01" strokeWidth="1.8" />
+    <path d="M15 9.4h.01" strokeWidth="1.8" />
+    <path d="M18 9.4h.01" strokeWidth="1.8" />
+    <path d="M7.5 12.2h.01" strokeWidth="1.8" />
+    <path d="M10.5 12.2h.01" strokeWidth="1.8" />
+    <path d="M13.5 12.2h.01" strokeWidth="1.8" />
+    <path d="M16.5 12.2h.01" strokeWidth="1.8" />
+    <path d="M8.5 15h7" />
+  </BridleIcon>
+);
 
 export default function Tooltip({
   label = "Shortcuts",

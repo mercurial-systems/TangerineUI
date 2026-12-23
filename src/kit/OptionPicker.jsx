@@ -1,6 +1,39 @@
 "use client";
 import React from "react";
-import { MapPin, ChevronsUpDown } from "lucide-react";
+
+// Bridle icons, MIT, (c) 2026 Verity. https://bridle.verity.dev
+const BridleIcon = ({
+  size = 24,
+  color = "currentColor",
+  children,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    {children}
+  </svg>
+);
+const MapPin = (props) => (
+  <BridleIcon {...props}>
+    <path d="M12 21.52C8.75 16.64 5.5 14.05 5.5 9.5A6.5 6.5 0 0 1 18.5 9.5C18.5 14.05 15.25 16.64 12 21.52ZM9.6 9.5a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" />
+  </BridleIcon>
+);
+const ChevronsUpDown = (props) => (
+  <BridleIcon {...props}>
+    <path d="M8 9l4-4 4 4M8 15l4 4 4-4" />
+  </BridleIcon>
+);
 
 export default function OptionPicker({
   options = ["San Francisco", "Tokyo", "Seoul"],
